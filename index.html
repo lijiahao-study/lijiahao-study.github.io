@@ -129,7 +129,19 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .big-btn small{display:block;font-size:13px;font-weight:500;opacity:.88;margin-top:3px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .foot-note{color:var(--sub);font-size:12.5px;line-height:1.65;margin:18px 2px 0}
-.qtop{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.page-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.quiz-bar{width:100%;height:18px;margin-bottom:4px}
+/* 返回按钮：大号胶囊 + 文字，手指好点、一眼能看到（全站统一） */
+.back-btn{display:inline-flex;align-items:center;gap:9px;flex:none;min-height:52px;
+  padding:8px 20px 8px 10px;border-radius:99px;font-size:16.5px;font-weight:900;line-height:1;
+  color:var(--ink);background:linear-gradient(135deg,var(--naiwa-bg),var(--card) 70%);
+  border:2.5px solid var(--naiwa-deep);box-shadow:0 4px 0 var(--naiwa-deep),0 8px 18px rgba(180,130,0,.16);
+  transition:transform .1s,box-shadow .1s;white-space:nowrap}
+.back-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--naiwa-deep),0 3px 8px rgba(180,130,0,.14)}
+.back-btn .back-arrow{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green);color:#fff;font-size:19px;font-weight:900;box-shadow:0 2px 0 var(--green-d)}
 .icon-btn{width:40px;height:40px;flex:none;border-radius:12px;font-size:19px;display:grid;place-items:center;color:var(--sub)}
 .hero-toggles{display:flex;flex-direction:column;gap:6px;flex:none}
 .toggle-btn{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;box-shadow:0 2px 0 var(--line)}
@@ -148,7 +160,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .pill.fire.blaze{background:#ffd8a8;color:#c2255c;border-color:#ffa94d}
 .icon-btn.off{opacity:.35;filter:grayscale(1)}
 @media (prefers-color-scheme:dark){.pill.fire{background:#38220f;border-color:#6b421c;color:#ffa94d}}
-.hearts{letter-spacing:1px;font-size:14px;white-space:nowrap}
+.hearts{letter-spacing:1px;font-size:15px;white-space:nowrap;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
 .hearts .lost{filter:grayscale(1);opacity:.35}
 .qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 2px 10px}
 .tag{font-size:12.5px;font-weight:900;padding:4px 10px;border-radius:99px;color:#fff}
@@ -390,15 +402,15 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <button class="big-btn" id="ics-btn">📅 导入手机日历提醒<small>六场考试一次导入 · 提前 1 天和提前 1 小时各提醒一次</small></button>
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
-    <p class="version-note">🐾 奶蛙爬行版 · 12-27 17:21 更新</p>
+    <p class="version-note">🐾 奶蛙爬行版 · 12-27 17:58 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
-    <div class="qtop">
-      <button class="icon-btn" id="quit-btn" aria-label="退出本组">✕</button>
-      <div class="bar"><i id="prog"></i></div>
+    <div class="quiz-head">
+      <button class="back-btn" id="quit-btn" aria-label="返回首页，退出本组"><span class="back-arrow" aria-hidden="true">←</span>返回首页</button>
       <div class="hearts" id="hearts" aria-label="生命值"></div>
     </div>
+    <div class="bar quiz-bar" aria-hidden="true"><i id="prog"></i></div>
     <div class="hud">
       <span class="pill fire" id="streak-pill"><span class="flame" id="streak-flame">🔥</span> 连对 <span id="streak-n">0</span></span>
       <span class="pill">⭐ <span id="xp-n">0</span> <span class="sub">XP</span></span>
@@ -451,13 +463,13 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <button class="big-btn" id="again-btn">再来一组 20 题</button>
     <div class="row2">
       <button class="big-btn coral" id="retry-wrong-btn">只刷本组错题</button>
-      <button class="big-btn ghost" id="home-btn">回首页</button>
+      <button class="big-btn ghost" id="home-btn">← 返回首页</button>
     </div>
   </section>
 
   <section id="screen-book" class="hidden">
-    <div class="qtop">
-      <button class="icon-btn" id="book-back" aria-label="返回">←</button>
+    <div class="page-head">
+      <button class="back-btn" id="book-back" aria-label="返回首页"><span class="back-arrow" aria-hidden="true">←</span>返回首页</button>
       <h2 class="display" style="font-size:26px;margin:0" id="book-title">错题本</h2>
     </div>
     <p style="color:var(--sub);font-size:14px;line-height:1.65;margin:6px 2px 4px">刷错题组时答对一次，就会从这里移走。先看一遍为什么错，再开刷。</p>
@@ -467,8 +479,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   </section>
 
   <section id="screen-notes" class="hidden">
-    <div class="qtop">
-      <button class="icon-btn" id="notes-back" aria-label="返回">←</button>
+    <div class="page-head">
+      <button class="back-btn" id="notes-back" aria-label="返回首页"><span class="back-arrow" aria-hidden="true">←</span>返回首页</button>
       <h2 class="display" style="font-size:26px;margin:0" id="notes-title">重点速记</h2>
     </div>
     <div class="notes-hero">
@@ -478,7 +490,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     </div>
     <div id="notes-list"></div>
     <button class="big-btn gold" id="notes-start">⭐ 就刷重点 · 开始一组 20 题<small>从重点池抽题 · 答错照样进错题本</small></button>
-    <button class="big-btn ghost" id="notes-home">回首页</button>
+    <button class="big-btn ghost" id="notes-home">← 返回首页</button>
   </section>
 </div>
 
