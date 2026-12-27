@@ -405,6 +405,37 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .idx-row .th{color:var(--sub);font-size:13px;line-height:1.55;margin-top:2px}
 .idx-unit{font-size:14px;font-weight:900;margin:16px 2px 2px;color:var(--green-d)}
 @media (prefers-color-scheme:dark){.idx-unit{color:var(--green)}}
+
+/* ===== 公式专区 ===== */
+.formula-entry{background:linear-gradient(135deg,var(--naiwa-bg),var(--gold-bg) 70%);border-color:var(--naiwa-deep);box-shadow:0 4px 0 var(--naiwa-deep);padding:15px}
+.formula-entry:active{box-shadow:0 1px 0 var(--naiwa-deep)}
+.formula-entry .nt b{font-size:17px}
+.fml-card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 15px;margin-top:10px;box-shadow:0 3px 0 var(--line)}
+.fml-card.key{border-color:var(--naiwa-deep);box-shadow:0 3px 0 var(--naiwa-deep)}
+.fml-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fml-head b{font-size:16.5px}
+.fml-subj{font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;color:#fff;white-space:nowrap}
+.fml-key-badge{font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;background:var(--naiwa);color:#5c4200;white-space:nowrap}
+.fml-box{margin-top:10px;background:var(--naiwa-bg);border:2px dashed var(--naiwa-deep);border-radius:14px;
+  padding:13px 14px;font-size:19px;font-weight:900;line-height:1.65;white-space:pre-line;word-break:break-word;
+  font-variant-numeric:tabular-nums}
+.fml-box.key{text-decoration:underline wavy var(--naiwa-deep) 2px;text-underline-offset:5px}
+.fml-row{display:flex;gap:9px;margin-top:10px;font-size:14.5px;line-height:1.7}
+.fml-row .lb{flex:none;height:fit-content;background:var(--gold-bg);color:var(--gold-ink);border:1.5px solid var(--gold-line);
+  border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:900;white-space:nowrap;margin-top:2px}
+.fml-row .bd{flex:1;min-width:0}
+.fml-row mark{background:var(--naiwa-bg);color:inherit;padding:0 3px;border-radius:4px;
+  text-decoration:underline wavy var(--naiwa-deep) 1.5px;text-underline-offset:3px}
+
+.fml-lv{font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.fml-lv.lv3{background:var(--naiwa);color:#5c4200}
+.fml-lv.lv2{background:var(--gold-bg);color:var(--gold-ink);border:1.5px solid var(--gold-line)}
+.fml-lv.lv1{background:var(--bg);color:var(--sub);border:1.5px solid var(--line)}
+.fml-row.src .lb{background:var(--green-bg);color:var(--green-d);border-color:var(--green)}
+@media (prefers-color-scheme:dark){.fml-row.src .lb{color:var(--green)}}
+.fml-row.trap .lb{background:var(--red-bg);color:var(--red-d);border-color:var(--red)}
+@media (prefers-color-scheme:dark){.fml-row.trap .lb{color:var(--red)}}
+@media (max-width:420px){.fml-box{font-size:17.5px}}
 .version-note{color:var(--sub);font-size:12px;text-align:center;margin:16px 2px 0;opacity:.85}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -431,6 +462,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <noscript><div class="speech" style="margin-top:10px">当前打开方式禁用了脚本，刷题功能用不了。请用手机自带浏览器（Safari / 系统浏览器）打开这个文件再刷。</div></noscript>
     <div class="sec-title">选科目 <span class="hint">期末六门，按考试日期排 · 点卡片直接开始刷</span></div>
     <div class="subjects" id="subjects"><button class="subject"><span class="badge">点我进专区</span><div class="ic">🖋️</div><div class="nm">文学鉴赏</div><div class="exam">🗓 1月4日周一 14:00-16:00<br><span class="days">⏳ 还有 8 天</span></div><div class="meta">开卷考 · 模板速背+仿真题+范文</div><div class="go">进专区背模板 →</div></button><button class="subject on"><span class="badge">点我开刷</span><div class="ic">📕</div><div class="nm">马克思主义基本原理</div><div class="exam">🗓 1月5日周二 10:10-12:10<br><span class="days">⏳ 还有 9 天</span></div><div class="meta">校准版题池 · 去重后 279 题 · 单选 148 / 多选 131 · ⭐重点 70 题</div><div class="go">开始刷题 →</div></button><button class="subject soon"><span class="badge">即将上线</span><div class="ic">🌏</div><div class="nm">国际贸易学</div><div class="exam">🗓 1月5日周二 16:10-18:10<br><span class="days">⏳ 还有 9 天</span></div><div class="meta">资料导入后上线</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">📈</div><div class="nm">宏观经济学</div><div class="exam">🗓 1月6日周三 14:00-16:00<br><span class="days">⏳ 还有 10 天</span></div><div class="meta">按复习大纲 · 题库+公式+名词解释</div><div class="go">进专区复习 →</div></button><button class="subject soon"><span class="badge">即将上线</span><div class="ic">📐</div><div class="nm">线性代数</div><div class="exam">🗓 1月7日周四 14:00-16:00<br><span class="days">⏳ 还有 11 天</span></div><div class="meta">资料导入后上线</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">💰</div><div class="nm">金融学</div><div class="exam">🗓 1月8日周五 10:10-12:10<br><span class="days">⏳ 还有 12 天</span></div><div class="meta">学习通原题29题 + 仿真补充</div><div class="go">进专区复习 →</div></button></div>
+    <button class="notes-entry formula-entry" id="formula-entry">
+      <span style="font-size:26px">🧮</span>
+      <span class="nt"><b>公式专区</b><span id="formula-entry-sub">宏观 · 金融 · 国际贸易 · 线性代数，四科公式全收录，每张卡带例题和易错点，可搜可复制</span></span>
+      <span class="arr">›</span>
+    </button>
     <button class="notes-entry" id="wx-entry">
       <span style="font-size:24px">📝</span>
       <span class="nt"><b>文学鉴赏模板速背</b><span>古诗赏析 15 分 + 文学评论 35 分 + 简答 20 分 · 模板、仿真题、范文点开直接背</span></span>
@@ -480,7 +516,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <button class="big-btn" id="ics-btn">📅 导入手机日历提醒<small>六场考试一次导入 · 提前 1 天和提前 1 小时各提醒一次</small></button>
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
-    <p class="version-note">🐾 奶蛙爬行版 · 文学索引+宏观原题87+金融原题29 · 12-27 22:56 更新</p>
+    <p class="version-note">🐾 奶蛙爬行版 · 文学索引+宏观原题87+金融原题29+公式专区44卡 · 12-27 23:00 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
@@ -693,6 +729,23 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <div id="jr-nouns"></div>
     </div>
     <button class="big-btn ghost" id="jr-home">← 返回首页</button>
+  </section>
+
+  <section id="screen-formula" class="hidden">
+    <div class="page-head">
+      <button class="back-btn" id="fml-back" aria-label="返回首页"><span class="back-arrow" aria-hidden="true">←</span>返回首页</button>
+      <h2 class="display" style="font-size:26px;margin:0">🧮 公式专区</h2>
+    </div>
+    <div class="notes-hero">
+      <div class="nh-t">四科公式，一处查全</div>
+      <div class="nh-d">按你们教材口径整理：宏观《西方经济学》第二版下册（马工程）· 金融黄达第六版精编版 · 国际贸易金泽虎第五版 · 线性代数南理工第二版。只收常考公式和学习通原题实际用到的公式，按频率分级：<b>★★★原题必用（奶黄高亮置顶，标原题出处）</b>、★★常考、★了解。每张卡有公式、符号、什么时候用、带数字例题和易错点，可搜可一键复制。国际贸易、线性代数暂无原题数据，先按常考程度分级。</div>
+      <div class="wx-chips" id="fml-chips"></div>
+    </div>
+    <input class="idx-search" id="fml-search" type="search" placeholder="🔎 搜公式，如：乘数、IS、套算、有效保护率、克拉默" aria-label="搜索公式">
+    <div class="wx-tabs four" role="tablist" aria-label="公式科目" id="fml-tabs"></div>
+    <p class="mode-note" id="fml-count"></p>
+    <div id="fml-list"></div>
+    <button class="big-btn ghost" id="fml-home">← 返回首页</button>
   </section>
 </div>
 
@@ -1893,7 +1946,7 @@ function renderHome(){
 
 function show(screen){
   curScreen = screen;
-  ["home","quiz","summary","book","notes","wenxue","hongguan","jinrong"].forEach(function(s){
+  ["home","quiz","summary","book","notes","wenxue","hongguan","jinrong","formula"].forEach(function(s){
     $("screen-"+s).classList.toggle("hidden", s !== screen);
   });
   window.scrollTo(0,0);
@@ -2491,6 +2544,362 @@ function renderJinrong(){
     return { q:x.term, a:x.a, n:x.n, st:x.st };
   }), "shuati-v1:jinrong-self", "noun", "jr-noun-prog", "名词/计算", "#db2777");
 }
+
+/* ============ 公式专区：四科公式卡（公式/符号/什么时候用/例题/易错点） ============
+   口径：宏观《西方经济学》第二版下册（马工程）· 金融黄达第六版精编版 ·
+   国际贸易金泽虎第五版 · 线性代数南理工第二版。key:true = 重点公式奶黄高亮。 */
+var FORMULA_ZONE = [
+{ id:"hongguan", name:"宏观经济学", short:"宏观", icon:"📈", color:"#16a34a", book:"西方经济学（第二版）下册 · 马工程", items:[
+ {h:"GDP 支出法", lv:3, src:"学习通原题·宏观计算1（最终产品法与增加值法）、计算2（支出法）", key:true, kw:"国内生产总值 消费 投资 政府购买 净出口",
+  f:"支出法：GDP = C + I + G + (X − M)\n增加值法：GDP = Σ各厂商增加值（产值−中间投入）",
+  sym:"C 居民消费，I 投资（含存货），G 政府购买，X 出口，M 进口，X−M 是净出口。",
+  use:"题目给四部门支出数据求 GDP，或判断某笔支出计不计入 GDP。",
+  ex:"C=60，I=20，G=15，X=10，M=5 → GDP=60+20+15+(10−5)=**100**。",
+  trap:"净出口是 X−M 别写反；政府转移支付（如养老金）不计入 G；二手货、股票买卖不计入 GDP。"},
+ {h:"GDP 收入法", lv:3, src:"学习通原题·宏观计算2（支出法与收入法）", kw:"工资 利息 租金 利润 折旧 间接税",
+  f:"GDP = 工资 + 利息 + 租金 + 利润\n      + 间接税 + 折旧",
+  sym:"前四项是要素收入；间接税是企业缴的流转税；折旧是资本消耗补偿。",
+  use:"题目给收入分配数据求 GDP；验证收入法与支出法恒等。",
+  ex:"工资55+利息5+租金3+利润17+间接税8+折旧12=**100**，与支出法算出的一致。",
+  trap:"折旧最容易漏；转移支付不是要素收入，不加进来。"},
+ {h:"名义 GDP 与实际 GDP", lv:3, src:"学习通原题·宏观计算3（名义/实际GDP与平减指数）", key:true, kw:"基期价格 平减",
+  f:"实际GDP = 名义GDP ÷ GDP平减指数\n（平减指数以 1 计；用基期价格算当期产量）",
+  sym:"名义 GDP 用当期价格，实际 GDP 用基期价格，只反映产量变化。",
+  use:"剔除物价因素看真实增长；给名义值和平减指数求实际值。",
+  ex:"名义 GDP=120，平减指数=1.2 → 实际 GDP=120÷1.2=**100**。",
+  trap:"平减指数若给的是 120，要先除以 100 变成 1.2 再算。"},
+ {h:"GDP 平减指数与通货膨胀率", lv:3, src:"学习通原题·宏观计算3（平减指数变化幅度14.78%）", kw:"物价指数 CPI 通胀",
+  f:"GDP平减指数 = 名义GDP ÷ 实际GDP × 100\n通货膨胀率 π = (P_t − P_{t-1}) ÷ P_{t-1}",
+  sym:"P_t 当期价格水平，P_{t-1} 上期价格水平。",
+  use:"由名义、实际 GDP 反推物价涨幅；算通胀率。",
+  ex:"名义120、实际100 → 平减指数=**120**，物价比基期涨20%；价格水平100→105，π=**5%**。",
+  trap:"平减指数覆盖全部最终产品、权重可变；CPI 只含消费品、权重固定，别混。"},
+ {h:"消费函数与储蓄函数", lv:3, src:"学习通原题·宏观计算4–9均衡收入与乘数题通用", key:true, kw:"MPC MPS APC APS 边际消费倾向",
+  f:"C = α + βY，S = −α + (1−β)Y\nMPC + MPS = 1，APC + APS = 1",
+  sym:"α 自发消费，β 边际消费倾向 MPC，1−β 是边际储蓄倾向 MPS。",
+  use:"给消费函数求消费、储蓄、平均消费倾向；均衡收入题的第一步。",
+  ex:"C=100+0.8Y，Y=1000 → C=**900**，APC=0.9，S=**100**，MPS=0.2。",
+  trap:"APC 随收入上升而下降；β 在 0 和 1 之间，MPC+MPS 恒等于 1。"},
+ {h:"均衡收入 · 两部门", lv:3, src:"学习通原题·宏观计算8（C=100+0.8Y，I=50）", key:true, kw:"收入支出模型 均衡产出",
+  f:"Y = (α + I) ÷ (1 − β)",
+  sym:"α 自发消费，β 边际消费倾向，I 自发投资（与收入无关）。",
+  use:"只有居民和企业时，由 C=α+βY、Y=C+I 解均衡收入。",
+  ex:"C=100+0.8Y，I=50 → Y=(100+50)÷0.2=**750**。",
+  trap:"分母是 1−β 不是 β；先写 Y=C+I 再代入，别直接套错数。"},
+ {h:"均衡收入 · 三部门", lv:3, src:"学习通原题·宏观计算6（含税均衡收入）、计算9", key:true, kw:"税收 政府购买 转移支付 比例税",
+  f:"定量税：Y = (α + I + G − βT) ÷ (1 − β)\n比例税：Y = (α + I + G − βT0) ÷ [1 − β(1−t)]",
+  sym:"G 政府购买，T 定量税，T0 自发税收，t 税率；有转移支付 Tr 时分子加 βTr。",
+  use:"加入政府部门后求均衡收入，计算题最常考的形态。",
+  ex:"α=100，β=0.8，I=50，G=80，T=50 → Y=(100+50+80−40)÷0.2=**950**。",
+  trap:"税收项要先乘 β 再减（−βT）；转移支付是 +βTr，符号别弄反。"},
+ {h:"均衡收入 · 四部门", lv:3, src:"学习通原题·宏观计算4、5（C+I+G+NX，NX给定）", kw:"进口倾向 出口 开放经济",
+  f:"Y = (α + I + G − βT + X − M0) ÷ (1 − β + γ)",
+  sym:"X 出口，M0 自发进口，γ 边际进口倾向（M=M0+γY）。",
+  use:"开放经济求均衡收入；分析出口变动对收入的影响。",
+  ex:"分子=100+50+80−40+60−30=220，β=0.8，γ=0.2 → Y=220÷0.4=**550**。",
+  trap:"进口倾向进分母是 +γ，乘数因此变小；出口在分子是 +X、自发进口是 −M0。"},
+ {h:"AD-AS 均衡", lv:3, src:"学习通原题·宏观计算7（AD-AS均衡）", kw:"总需求 总供给 价格水平 均衡",
+  f:"总需求 Y = a − bP，总供给 Y = c + dP\n令 AD = AS 联立解均衡 P、Y",
+  sym:"P 价格水平；需求曲线斜率为负，供给曲线斜率为正。",
+  use:"给 AD、AS 函数求均衡价格与收入；分析需求/供给变动后的新均衡。",
+  ex:"原题：AD: Y=5000−1000P，AS: Y=2000+2000P → P=**1**，Y=**4000**；需求增至6000−1000P → P≈1.33，Y≈4667。",
+  trap:"联立时先令两式相等解 P 再回代 Y；曲线移动是截距变，不是沿曲线移动。"},
+ {h:"乘数家族", lv:3, src:"学习通原题·宏观计算8（投资乘数）、计算9（三部门乘数）", key:true, kw:"投资乘数 政府购买乘数 税收乘数 平衡预算乘数",
+  f:"k_I = k_G = 1 ÷ (1−β)\nk_T = −β ÷ (1−β)，k_Tr = β ÷ (1−β)\n平衡预算乘数 = 1",
+  sym:"β 边际消费倾向；k_T 税收乘数，k_Tr 转移支付乘数。",
+  use:"算 ΔI、ΔG、ΔT 引起收入变动多少：ΔY = k × Δ(自变量)。",
+  ex:"β=0.8 → k_G=5，k_T=−4；ΔG=20 → ΔY=**100**；ΔT=20 → ΔY=**−80**；G、T 同增20 → ΔY=**20**。",
+  trap:"税收乘数带负号，绝对值比政府购买乘数小 1；乘数成立要闲置资源、价格不变。"},
+ {h:"IS 方程（产品市场均衡）", lv:3, src:"学习通原题·宏观计算10、11（IS-LM均衡）", key:true, kw:"IS曲线 投资函数 利率",
+  f:"I = I0 − d·r\nr = (α + I0 + G − βT) ÷ d − [(1−β) ÷ d]·Y",
+  sym:"I0 自发投资，d 投资对利率的敏感度，r 利率，Y 收入。",
+  use:"由消费、投资函数推 IS 曲线；与 LM 联立求均衡收入和利率。",
+  ex:"C=100+0.8Y，I=150−10r，G=80，T=50 → Y=1450−50r；Y=1000 时 r=**9**。",
+  trap:"IS 斜率为负；β 越大或 d 越大，IS 越平坦；财政扩张使 IS 右移。"},
+ {h:"LM 方程（货币市场均衡）", lv:3, src:"学习通原题·宏观计算10、11（IS-LM均衡）", key:true, kw:"LM曲线 货币需求 流动性偏好",
+  f:"L = kY − h·r，M/P = L\nr = (k ÷ h)·Y − (M/P) ÷ h",
+  sym:"k 货币需求的收入敏感度，h 利率敏感度，M/P 实际货币供给。",
+  use:"由货币需求与供给推 LM 曲线；与 IS 联立解均衡。",
+  ex:"L=0.2Y−5r，M/P=150 → r=0.04Y−30；Y=1000 时 r=**10**。",
+  trap:"用实际货币供给 M/P 不是名义 M；LM 斜率为正，货币供给增加使 LM 右移。"},
+ {h:"货币乘数（宏观口径）", lv:2, key:true, kw:"基础货币 现金漏损 法定准备金 超额准备金",
+  f:"m = (1 + c) ÷ (c + rd + re)\n货币供给 = m × 基础货币",
+  sym:"c 现金漏损率（现金/存款），rd 法定准备金率，re 超额准备金率。",
+  use:"算基础货币能放大成多少货币供给；判断各比率变化对乘数的影响。",
+  ex:"c=0.2，rd=0.1，re=0.05 → m=1.2÷0.35≈**3.43**；基础货币100 → 货币供给约343。",
+  trap:"别和简单存款乘数 1/rd 混；c、rd、re 任一变大，乘数都变小。"},
+ {h:"奥肯定律", lv:2, kw:"失业率 产出缺口 潜在GDP",
+  f:"(Y − Y*) ÷ Y* = −α·(u − u*)，α≈2",
+  sym:"Y 实际 GDP，Y* 潜在 GDP，u 实际失业率，u* 自然失业率。",
+  use:"由失业率缺口估算产出损失，或反过来估失业率。",
+  ex:"u=7%，u*=5%，α=2 → 产出缺口=−4%；Y*=1000 → Y=**960**。",
+  trap:"左边是相对缺口（百分比）不是绝对量；失业率与产出方向相反。"},
+ {h:"菲利普斯曲线", lv:3, src:"学习通原题·宏观计算12（菲利普斯曲线，自答校准）", kw:"通货膨胀 失业 预期 供给冲击",
+  f:"π = πe − β·(u − u*) + ν",
+  sym:"π 通胀率，πe 预期通胀率，u−u* 周期性失业，ν 供给冲击。",
+  use:"分析通胀与失业的短期替代；预期和供给冲击如何移动曲线。",
+  ex:"πe=3%，β=0.5，u=7%，u*=5%，ν=0 → π=3−0.5×2=**2%**。",
+  trap:"短期有替代关系，长期曲线垂直于自然失业率；预期通胀上升整条曲线上移。"},
+ {h:"实际汇率", lv:2, kw:"名义汇率 竞争力 直接标价法 升值贬值",
+  f:"实际汇率 = 名义汇率 × 外国价格 ÷ 本国价格\n（直接标价法）",
+  sym:"名义汇率是 1 单位外币折合本币数；价格为两国价格水平。",
+  use:"判断本国商品的国际竞争力变化；区分名义与实际升贬值。",
+  ex:"名义汇率7.2，外国价格100，本国价格120 → 实际汇率=7.2×100÷120=**6.0**。",
+  trap:"实际汇率变小=实际升值（本国货变贵）不利出口；变大=实际贬值有利出口。"},
+ {h:"生产函数与边际产出", lv:3, src:"学习通原题·宏观计算13（生产函数，自答校准）", kw:"柯布道格拉斯 MPK MPL 资本份额 规模报酬",
+  f:"Y = A·K^α·L^(1−α)\nMPK = α·Y÷K，MPL = (1−α)·Y÷L",
+  sym:"A 技术水平，K 资本，L 劳动，α 资本收入份额，MPK/MPL 资本、劳动边际产出。",
+  use:"求边际产出和要素报酬；规模报酬不变时 Y=MPK·K+MPL·L。",
+  ex:"Y=K^0.5·L^0.5，K=L=100 → Y=100，MPK=0.5×100÷100=**0.5**，MPL=0.5。",
+  trap:"α 是资本份额不是劳动份额；边际产出递减，K 增加 MPK 下降。"},
+]},
+{ id:"jinrong", name:"金融学", short:"金融", icon:"💰", color:"#db2777", book:"黄达、张杰《金融学》第六版精编版", items:[
+ {h:"单利终值与现值", lv:2, kw:"利息 本金 期限",
+  f:"终值 FV = P·(1 + r·n)\n现值 PV = FV ÷ (1 + r·n)",
+  sym:"P 本金，r 每期利率，n 期数，FV 终值，PV 现值。",
+  use:"单利计息的存款、借款到期金额；把未来金额折回今天。",
+  ex:"P=10000，r=5%，n=3 → FV=10000×(1+5%×3)=**11500 元**。",
+  trap:"单利利息不滚入本金；利率与期数单位要一致（年利率配年数）。"},
+ {h:"复利终值与现值", lv:2, key:true, kw:"利滚利 折现 贴现",
+  f:"终值 FV = P·(1 + r)^n\n现值 PV = FV ÷ (1 + r)^n",
+  sym:"P 本金，r 每期利率，n 期数；现值就是把终值按复利折现。",
+  use:"复利存款、债券定价、投资项目净现值的基础公式。",
+  ex:"10000×1.05^3≈**11576.25 元**；反过来 11576.25÷1.05^3=10000 元。",
+  trap:"月利率就要配月数；n 是期数不是年数，题目给月息别用年算。"},
+ {h:"名义利率与实际利率", lv:2, key:true, kw:"通货膨胀 费雪方程",
+  f:"实际利率 ≈ 名义利率 − 通货膨胀率\n精确：1 + r实际 = (1 + r名义) ÷ (1 + π)",
+  sym:"π 通货膨胀率；实际利率是剔除物价上涨后的真实收益。",
+  use:"判断存款、贷款的真实收益；通胀高时实际利率可能为负。",
+  ex:"名义8%，π=3% → 近似实际利率5%；精确=1.08÷1.03−1≈**4.85%**。",
+  trap:"通胀率越高近似误差越大；考试给精确选项时用除法式。"},
+ {h:"现汇买卖（学习通原题）", lv:3, src:"学习通原题·金融第二章作业计算题（卖5万美元/付2万美元）", key:true, kw:"买入价 卖出价 直接标价法 结汇 售汇",
+  f:"卖外币给银行：用银行买入价\n向银行买外币：用银行卖出价\n中间价 = (买入价 + 卖出价) ÷ 2",
+  sym:"报价站在银行角度：买入价低、卖出价高，差价是银行收益。",
+  use:"换汇、付货款计算；第二章作业原题就是这个套路。",
+  ex:"原题：买入价7.1850、卖出价7.2150。卖5万美元得50000×7.1850=**359250 元**；付2万美元需20000×7.2150=**144300 元**。",
+  trap:"永远记住银行买低卖高；客户卖外币用低价、买外币用高价，别用反。"},
+ {h:"套算汇率（学习通原题）", lv:3, src:"学习通原题·金融第二章作业计算题（套算CHF/CNY）", key:true, kw:"交叉汇率 CHF CNY 买入卖出",
+  f:"标价法相同 → 相除；标价法不同 → 相乘\n买入价 = 被除数买入价 ÷ 除数卖出价\n卖出价 = 被除数卖出价 ÷ 除数买入价",
+  sym:"两种货币之间没有直接报价时，借第三种货币（常用美元）套算。",
+  use:"算 CHF/CNY 这类交叉汇率的买入、卖出价；第二章作业原题。",
+  ex:"原题：USD/CHF=0.9120/30，USD/CNY=7.1800/10。CHF/CNY 买入=7.1800÷0.9130≈**7.8642**，卖出=7.1810÷0.9120≈**7.8739**。",
+  trap:"套算后必须仍是买入价＜卖出价；分子分母取价交叉，别同取买入价相除。"},
+ {h:"联系汇率三数（港币）", lv:3, src:"学习通原题·金融第一、二章作业多道判断/单选/多选", key:true, kw:"强方兑换保证 弱方兑换保证 发钞 金管局 货币发行局",
+  f:"发钞价 7.80（发钞银行缴美元换负债证明书）\n强方兑换保证 7.75，弱方兑换保证 7.85\n市场汇率在 7.75–7.85 区间浮动",
+  sym:"数字越小港币越强；联系汇率本质是货币发行局制度。",
+  use:"第一、二章作业高频考点：判断金管局在两端如何干预。",
+  ex:"按发钞价，780万港币对应780÷7.80=**100 万美元**储备；市场升到7.75金管局卖港币买美元，贬到7.85则买港币卖美元。",
+  trap:"7.80 是发钞价不是市场固定价；强方7.75、弱方7.85，别记反。"},
+ {h:"债券收益率", lv:2, kw:"当期收益率 到期收益率 持有期收益率 票面利率",
+  f:"当期收益率 = 年息票 ÷ 债券价格\n持有期收益率 = (卖价 − 买价 + 利息) ÷ 买价\n到期收益率≈[C + (F−P)÷n] ÷ [(F+P)÷2]",
+  sym:"C 年息票，F 面值，P 价格，n 剩余年限。",
+  use:"比较债券收益；判断价格与收益率的反向关系。",
+  ex:"面值1000、票面5%（年息50）、价格950 → 当期收益率=50÷950≈**5.26%**；持有1年以980卖出，持有期收益率=(980−950+50)÷950≈**8.42%**。",
+  trap:"价格涨收益率跌；当期收益率不考虑买卖价差，不等于到期收益率。"},
+ {h:"存款创造与货币乘数", lv:2, key:true, kw:"派生存款 原始存款 法定准备金率",
+  f:"存款乘数 = 1 ÷ rd（简单情形）\n存款总额 = 原始存款 × 1÷rd\n派生存款 = 存款总额 − 原始存款",
+  sym:"rd 法定存款准备金率；原始存款是最初存入银行体系的存款。",
+  use:"算银行体系最多能创造多少存款；准备金率政策效果。",
+  ex:"原始存款100万元，rd=10% → 存款总额=100×10=**1000 万元**，派生存款**900 万元**。",
+  trap:"有现金漏损和超额准备时乘数变小，用宏观卡的 m=(1+c)/(c+rd+re)；派生存款要减原始存款。"},
+ {h:"法定与超额准备金", lv:2, kw:"准备金 央行 货币政策",
+  f:"法定准备金 = 存款 × rd\n超额准备金 = 实际准备金 − 法定准备金",
+  sym:"rd 法定存款准备金率；超额部分银行可自由贷放。",
+  use:"算银行可贷资金；判断提高准备金率对货币供给的影响。",
+  ex:"存款1000万元，rd=8% → 法定准备金=**80 万元**；实际准备金100万元 → 超额**20 万元**可贷。",
+  trap:"提高 rd → 乘数变小、货币供给收缩，是紧缩性政策。"}
+]},
+{ id:"guomao", name:"国际贸易学", short:"国贸", icon:"🌏", color:"#2563eb", book:"金泽虎《国际贸易学》第五版", items:[
+ {h:"比较优势与机会成本（第二章）", lv:2, key:true, kw:"比较成本理论 李嘉图 绝对优势 分工",
+  f:"机会成本 = 为多生产1单位该产品放弃的另一产品数量\n谁的机会成本低，谁有比较优势 → 出口该产品",
+  sym:"比较成本理论（李嘉图）：即使一国样样占优，仍按比较优势分工。",
+  use:"给两国产量表判断各出口什么；算贸易价格的可行区间。",
+  ex:"甲国1单位劳动产小麦10或布5，乙国产小麦6或布6。甲1小麦机会成本0.5布，乙为1布 → **甲出口小麦、乙出口布**；1小麦换布的价格在0.5–1之间双方都得益。",
+  trap:"比较优势看相对成本（机会成本）不是绝对产量；两国两产品必各有一个比较优势。"},
+ {h:"贸易条件", lv:2, key:true, kw:"TOT 出口价格指数 进口价格指数 改善恶化",
+  f:"贸易条件 = 出口价格指数 ÷ 进口价格指数 × 100",
+  sym:"以基期为100；指数上升为贸易条件改善，下降为恶化。",
+  use:"判断一国出口换进口的能力变化；分析价格变动的福利方向。",
+  ex:"出口价格指数110，进口价格指数100 → 贸易条件=**110**，比基期改善10%。",
+  trap:"大于100是改善、小于100是恶化；贸易条件改善不等于福利必升，还要看贸易量。"},
+ {h:"关税效应（小国）", lv:2, key:true, kw:"从价税 政府收入 无谓损失 消费者剩余 生产者剩余",
+  f:"国内价格 = 世界价格 + 关税\n关税收入 = 单位关税 × 进口量\n净损失 = 生产扭曲 + 消费扭曲（两个三角形）",
+  sym:"小国不能影响世界价格；从价税按价格百分比征收。",
+  use:"算征税后价格、进口量、政府收入；画福利效应图答论述。",
+  ex:"世界价100，从价税20% → 国内价120；进口量由80降到50 → 关税收入=20×50=**1000**。",
+  trap:"关税收入是消费者向政府的转移，不是净损失；净损失只有两个小三角形。"},
+ {h:"进口配额与配额租金", lv:1, kw:"数量限制 许可证 非关税壁垒",
+  f:"配额租金 = (国内价格 − 世界价格) × 配额量",
+  sym:"配额直接限制进口数量，国内价格被抬高，差价形成租金。",
+  use:"比较配额与关税的效应异同；判断租金归谁。",
+  ex:"世界价100，配额下国内价130，配额量40 → 租金=(130−100)×40=**1200**。",
+  trap:"配额一般没有政府收入（除非拍卖许可证），租金归进口商或外国出口商；配额确定的是数量，关税确定的是价格。"},
+ {h:"出口补贴", lv:1, kw:"财政支出 生产者剩余 反补贴",
+  f:"国内价格 = 世界价格 + 单位补贴\n政府支出 = 单位补贴 × 出口量",
+  sym:"补贴使国内价格高于世界价格，生产扩大、消费收缩、出口增加。",
+  use:"算补贴的财政成本和福利效应；与关税效应对比记忆。",
+  ex:"世界价100，补贴10 → 国内价110；出口量60 → 政府支出=10×60=**600**。",
+  trap:"生产者得益、消费者受损、政府买单；大国补贴还会压低世界价格、恶化自身贸易条件。"},
+ {h:"有效保护率", lv:2, key:true, kw:"ERP 名义关税 增值 加工贸易",
+  f:"ERP = (V′ − V) ÷ V = (t − Σa_i·t_i) ÷ (1 − Σa_i)",
+  sym:"t 成品名义关税，a_i 进口料件占成品价值比重，t_i 料件关税，V 增值。",
+  use:"衡量关税对国内加工增值的真实保护程度；关税结构设计。",
+  ex:"成品关税20%，进口料件占60%、料件关税10% → ERP=(0.20−0.6×0.10)÷0.4=**35%**，高于名义关税。",
+  trap:"料件关税越低、成品关税越高，ERP 越高；分母是国内增值份额 1−Σa_i。"},
+ {h:"要素禀赋判断 H-O（第二章）", lv:2, key:true, kw:"赫克歇尔俄林 资本劳动比 要素密集 里昂惕夫",
+  f:"(K÷L)甲 > (K÷L)乙 → 甲资本丰裕、乙劳动丰裕\n出口密集使用本国丰裕要素的产品",
+  sym:"K 资本存量，L 劳动量；要素丰裕和要素密集都是相对概念。",
+  use:"给两国要素量和产品密集度，判断贸易模式；解释里昂惕夫之谜。",
+  ex:"甲K/L=8，乙K/L=3；汽车资本密集、服装劳动密集 → **甲出口汽车、乙出口服装**。",
+  trap:"丰裕看 K/L 比值不是绝对量；里昂惕夫之谜是美国出口劳动密集、进口资本密集，与 H-O 预测相反。"},
+]},
+{ id:"xiandai", name:"线性代数", short:"线代", icon:"📐", color:"#7c3aed", book:"南京理工大学《线性代数》第二版 · 重点前六章", items:[
+ {h:"矩阵运算律（第一章·矩阵）", lv:2, key:true, kw:"转置 逆矩阵 乘法 维度 分块",
+  f:"(AB)^T = B^T·A^T\n(AB)^−1 = B^−1·A^−1\n一般 AB ≠ BA",
+  sym:"矩阵乘法要求前列数=后行数；结果行数取前、列数取后。",
+  use:"判断运算能否进行、结果阶数；化简矩阵表达式。",
+  ex:"A 是2×3，B 是3×4 → AB 是**2×4**；BA 因维度不匹配**不存在**。",
+  trap:"AB=0 推不出 A=0 或 B=0；(A+B)^2 一般不等于 A^2+2AB+B^2。"},
+ {h:"逆矩阵（第一章·矩阵）", lv:2, key:true, kw:"伴随矩阵 可逆 满秩 单位矩阵 初等变换求逆",
+  f:"A^−1 = (1 ÷ |A|)·A*，A·A^−1 = E\n可逆 ⇔ |A| ≠ 0 ⇔ A 满秩",
+  sym:"A* 伴随矩阵：代数余子式转置排成的矩阵；也可用初等变换 (A|E)→(E|A^−1) 求逆。",
+  use:"解矩阵方程 AX=B → X=A^−1B；判断矩阵是否可逆。",
+  ex:"A=[[2,1],[1,1]]，|A|=1 → A^−1=**[[1,−1],[−1,2]]**，验算 A·A^−1=E。",
+  trap:"伴随矩阵要转置，余子式位置别放反；|A|=0 时逆不存在。"},
+ {h:"行列式性质（第二章·行列式）", lv:2, key:true, kw:"转置 换行 倍数 成比例",
+  f:"|A^T| = |A|；两行互换，行列式变号\n某行乘 k，行列式乘 k；两行成比例 → |A|=0\n|AB| = |A|·|B|；|kA| = k^n·|A|（n 阶）",
+  sym:"行与列地位相同，性质对列同样成立；一行加另一行倍数，值不变。",
+  use:"化简行列式计算；判断行列式是否为零。",
+  ex:"3阶矩阵 |A|=2 → |2A|=2^3×2=**16**；|A^T|=**2**。",
+  trap:"|kA|=k^n|A| 不是 k|A|；|A+B| 一般不等于 |A|+|B|。"},
+ {h:"二、三阶行列式计算（第二章·行列式）", lv:1, kw:"对角线法则 余子式 代数余子式 展开",
+  f:"|a  b; c  d| = ad − bc\n三阶用对角线法则或按行（列）展开",
+  sym:"展开式：|A| = Σ a_ij·A_ij，A_ij 是代数余子式（带符号 (−1)^(i+j)）。",
+  use:"直接计算低阶行列式；克拉默法则、求逆的中间步骤。",
+  ex:"|3 1; 2 4| = 3×4 − 1×2 = **10**。",
+  trap:"对角线法则只适用二、三阶；四阶以上先化简或展开，别硬套。"},
+ {h:"克拉默法则（第二章·行列式应用）", lv:2, key:true, kw:"线性方程组 系数行列式 唯一解 可逆条件",
+  f:"x_i = D_i ÷ D（D 为系数行列式，D ≠ 0）\nD_i 是用常数列替换 D 的第 i 列",
+  sym:"适用于方程个数=未知数个数、且系数行列式非零的方程组。",
+  use:"直接写出方程组的唯一解；判断解的存在唯一性。",
+  ex:"2x+y=5，x−y=1 → D=−3，D_x=−6，D_y=−3 → x=**2**，y=**1**。",
+  trap:"D=0 时法则失效，可能无解或无穷多解，要用秩判定。"},
+ {h:"矩阵的秩（第二章·行列式应用）", lv:2, key:true, kw:"阶梯形 非零子式 初等变换 满秩",
+  f:"r(A) = 最高阶非零子式的阶数\n      = 行阶梯形中非零行的行数\nr(A) ≤ min(m, n)，r(A) = r(A^T)",
+  sym:"m、n 是矩阵的行数、列数；初等变换不改变秩。",
+  use:"判断向量组相关性、方程组解的情况、矩阵是否满秩。",
+  ex:"A=[[1,2],[2,4]] 第二行是第一行的2倍 → r(A)=**1**。",
+  trap:"化阶梯形数非零行最稳；r(A+B)≤r(A)+r(B)，别写等号。"},
+ {h:"线性相关性判定（第三章·向量空间）", lv:2, key:true, kw:"线性相关 线性无关 向量组 维数 极大无关组",
+  f:"α1…αm 线性相关 ⇔ r(α1…αm) < m\n线性无关 ⇔ r(α1…αm) = m\n向量个数 m > 维数 n → 必线性相关",
+  sym:"m 向量个数，n 向量维数；秩也等于极大无关组所含向量个数。",
+  use:"判断向量组相关/无关；求极大无关组和向量组的秩。",
+  ex:"α1=(1,2)，α2=(2,4) 成比例，r=1<2 → **线性相关**；α1=(1,0)，α2=(0,1)，r=2 → 线性无关。",
+  trap:"含零向量的向量组必相关；相关等价于至少一个向量可由其余向量线性表示。"},
+ {h:"向量内积与正交（第三章·欧氏空间）", lv:1, kw:"内积 长度 正交矩阵 施密特正交化 单位化",
+  f:"内积 α·β = Σ a_i·b_i，|α| = √(α·α)\n正交 ⇔ α·β = 0\n正交矩阵 Q：Q^T·Q = E，|Q| = ±1",
+  sym:"|α| 向量长度；正交矩阵的逆等于它的转置。",
+  use:"判断向量正交、求长度；施密特正交化与正交变换。",
+  ex:"α=(1,2)，β=(2,−1) → α·β=2−2=**0**，两向量正交；|α|=**√5**。",
+  trap:"施密特正交化先正交再单位化，顺序别反；单位向量长度为1。"},
+ {h:"方程组解的判定（第四章·线性方程组）", lv:2, key:true, kw:"增广矩阵 齐次 非齐次 自由变量 基础解系 高斯消元",
+  f:"r(A) = r(A|b) = n → 唯一解\nr(A) = r(A|b) < n → 无穷多解\nr(A) < r(A|b) → 无解",
+  sym:"A 系数矩阵，(A|b) 增广矩阵，n 未知数个数；基础解系含 n−r(A) 个向量。",
+  use:"高斯消元后先判断解的情况；写通解=特解+齐次通解。",
+  ex:"n=3，r(A)=r(A|b)=2<3 → **无穷多解**，基础解系含1个向量。",
+  trap:"齐次方程组必有零解；非齐次先比较 r(A) 与 r(A|b) 再下结论。"},
+ {h:"特征值与特征向量（第五章·相似化简）", lv:2, key:true, kw:"特征方程 迹 对角化 相似 实对称",
+  f:"|λE − A| = 0 求特征值 λ\n(λE − A)x = 0 求特征向量 x（x ≠ 0）\nΣλ = A 的迹，Πλ = |A|",
+  sym:"λ 特征值，x 对应特征向量；不同特征值的特征向量线性无关；实对称矩阵必可对角化。",
+  use:"求特征值向量；判断能否相似对角化；算迹和行列式验算。",
+  ex:"A=[[2,1],[1,2]] → λ=**3、1**；λ=3 时向量(1,1)，λ=1 时向量(1,−1)；迹4=3+1，|A|=3=3×1。",
+  trap:"特征向量不能是零向量；重根不一定有足够多的无关向量，此时不可对角化。"},
+ {h:"二次型与标准形（第六章·二次型）", lv:2, key:true, kw:"正交变换 主轴定理 正定 顺序主子式 合同变换 配方法",
+  f:"f = x^T·A·x（A 对称）\n正交变换化为标准形 Σλ_i·y_i^2（主轴定理）\n正定 ⇔ 特征值全 > 0 ⇔ 各阶顺序主子式 > 0",
+  sym:"λ_i 是 A 的特征值；化标准形还有合同变换法、配方法。",
+  use:"化二次型为标准形；判定正定、负定、不定。",
+  ex:"f=2x1^2+2x1x2+2x2^2，A=[[2,1],[1,2]]，λ=3、1 → 标准形 **3y1^2+y2^2**，正定。",
+  trap:"交叉项系数进矩阵要除以2（a12=交叉系数÷2），最常见的丢分点。"}
+]}
+];
+var fmlTab = "hongguan";
+function fmlTotal(){ return FORMULA_ZONE.reduce(function(n, s){ return n + s.items.length; }, 0); }
+function fmlPlain(subj, it){
+  function strip(t){ return t.replace(/\*\*/g, ""); }
+  return "【" + subj.name + " · " + it.h + "】" +
+    (it.lv === 3 ? " ★★★原题必用" : it.lv === 2 ? " ★★常考" : " ★了解") +
+    (it.src ? "\n原题出处：" + it.src : "") + "\n" + it.f +
+    "\n符号：" + strip(it.sym) + "\n什么时候用：" + strip(it.use) +
+    "\n例题：" + strip(it.ex) + "\n易错点：" + strip(it.trap);
+}
+function renderFormulaList(){
+  var kw = ($("fml-search").value || "").trim().toLowerCase();
+  var rows = [];
+  FORMULA_ZONE.forEach(function(subj){
+    if (!kw && subj.id !== fmlTab) return;
+    subj.items.forEach(function(it){
+      if (kw){
+        var hay = (subj.name + " " + it.h + " " + it.f + " " + it.sym + " " + it.use + " " + it.ex + " " + it.trap + " " + (it.kw || "") + " " + (it.src || "")).toLowerCase();
+        if (hay.indexOf(kw) < 0) return;
+      }
+      rows.push({ subj:subj, it:it });
+    });
+  });
+  var cur = FORMULA_ZONE.filter(function(s){ return s.id === fmlTab; })[0];
+  $("fml-count").innerHTML = kw
+    ? "四科里找到 <b>" + rows.length + " 张</b>公式卡（共" + fmlTotal() + "张），点标签可回到按科目看。"
+    : "<b>" + cur.name + "</b> · " + cur.book + " · 共" + cur.items.length + "张，★★★原题必用已置顶。";
+  var box = $("fml-list"); box.innerHTML = "";
+  if (!rows.length){
+    box.innerHTML = '<div class="empty">没找到这个公式，换个关键词试试<br>（如：乘数、汇率、关税、秩）</div>';
+    return;
+  }
+  rows.sort(function(a, b){ return (b.it.lv || 1) - (a.it.lv || 1); });
+  rows.forEach(function(r){
+    var it = r.it, lv = it.lv || 1, card = document.createElement("div");
+    card.className = "fml-card" + (lv === 3 ? " key" : "");
+    card.innerHTML =
+      '<div class="fml-head"><b>' + esc(it.h) + '</b>' +
+      (kw ? '<span class="fml-subj" style="background:' + r.subj.color + '">' + esc(r.subj.name) + '</span>' : '') +
+      '<span class="fml-lv lv' + lv + '">' + (lv === 3 ? "★★★ 原题必用" : lv === 2 ? "★★ 常考" : "★ 了解") + '</span>' +
+      '<button class="copy-btn" data-copy="' + esc(fmlPlain(r.subj, it)) + '">📋 复制</button></div>' +
+      '<div class="fml-box' + (lv === 3 ? " key" : "") + '">' + esc(it.f) + '</div>' +
+      (it.src ? '<div class="fml-row src"><span class="lb">📌 原题出处</span><span class="bd">' + esc(it.src) + '</span></div>' : '') +
+      '<div class="fml-row"><span class="lb">🔤 符号</span><span class="bd">' + tplHtml(it.sym) + '</span></div>' +
+      '<div class="fml-row"><span class="lb">🎯 什么时候用</span><span class="bd">' + tplHtml(it.use) + '</span></div>' +
+      '<div class="fml-row"><span class="lb">✏️ 例题</span><span class="bd">' + tplHtml(it.ex) + '</span></div>' +
+      '<div class="fml-row trap"><span class="lb">⚠️ 易错点</span><span class="bd">' + tplHtml(it.trap) + '</span></div>';
+    box.appendChild(card);
+  });
+  bindCopyBtns(box);
+}
+function renderFormula(){
+  $("fml-chips").innerHTML = FORMULA_ZONE.map(function(s){
+    return '<span class="ns">' + s.icon + ' ' + esc(s.name) + ' <b>' + s.items.length + ' 张</b></span>';
+  }).join("") + '<span class="ns">合计 <b>' + fmlTotal() + ' 张</b></span>';
+  $("fml-tabs").innerHTML = FORMULA_ZONE.map(function(s){
+    return '<button class="wx-tab' + (s.id === fmlTab ? " on" : "") + '" data-fml-tab="' + s.id +
+      '" role="tab" aria-selected="' + (s.id === fmlTab) + '"><span class="t">' + s.icon + ' ' + esc(s.short) +
+      '</span><span class="d">' + s.items.length + ' 张公式卡</span></button>';
+  }).join("");
+  $("fml-tabs").querySelectorAll("[data-fml-tab]").forEach(function(btn){
+    btn.onclick = function(){
+      fmlTab = btn.getAttribute("data-fml-tab");
+      $("fml-search").value = "";
+      renderFormula(); beep([880], .06);
+    };
+  });
+  renderFormulaList();
+}
+$("formula-entry").onclick = function(){ renderFormula(); show("formula"); beep([880], .08); };
+$("fml-back").onclick = function(){ renderHome(); show("home"); };
+$("fml-home").onclick = function(){ renderHome(); show("home"); };
+$("fml-search").addEventListener("input", renderFormulaList);
+safe(function(){
+  $("formula-entry-sub").textContent = "宏观 · 金融 · 国际贸易 · 线性代数四科共" + fmlTotal() +
+    "张公式卡，每张带例题和易错点，可搜可复制";
+});
+
 function openHub(which){
   var s = SUBJECTS.filter(function(x){ return x.hub === which; })[0];
   if (s){ curSubject = s; curBlock = "全部"; }
