@@ -436,6 +436,20 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .fml-row.trap .lb{background:var(--red-bg);color:var(--red-d);border-color:var(--red)}
 @media (prefers-color-scheme:dark){.fml-row.trap .lb{color:var(--red)}}
 @media (max-width:420px){.fml-box{font-size:17.5px}}
+/* ===== 名词解释专区 ===== */
+.noun-entry{background:linear-gradient(135deg,var(--green-bg),var(--naiwa-bg) 75%);border-color:var(--green);box-shadow:0 4px 0 var(--green);padding:15px}
+.noun-entry:active{box-shadow:0 1px 0 var(--green)}
+.noun-entry .nt b{font-size:17px}
+.noun-def{margin-top:10px;font-size:15.5px;line-height:1.85}
+.noun-def mark{background:var(--naiwa-bg);color:inherit;padding:0 3px;border-radius:4px;
+  text-decoration:underline wavy var(--naiwa-deep) 1.5px;text-underline-offset:3px}
+.noun-cover{display:block;width:100%;margin-top:10px;background:var(--naiwa-bg);border:2px dashed var(--naiwa-deep);
+  border-radius:14px;padding:16px 14px;font-size:15px;font-weight:900;color:var(--naiwa-ink);cursor:pointer}
+.noun-cover:active{transform:translateY(2px)}
+.noun-hide{display:block;width:100%;margin-top:10px;background:none;border:none;padding:4px;
+  font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}
+.noun-tools{display:flex;gap:8px;margin-top:12px}
+.noun-tools .copy-btn{margin-left:0;padding:10px 16px;font-size:14px}
 .version-note{color:var(--sub);font-size:12px;text-align:center;margin:16px 2px 0;opacity:.85}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -465,6 +479,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <button class="notes-entry formula-entry" id="formula-entry">
       <span style="font-size:26px">🧮</span>
       <span class="nt"><b>公式专区</b><span id="formula-entry-sub">宏观 · 金融 · 国际贸易 · 线性代数，四科公式全收录，每张卡带例题和易错点，可搜可复制</span></span>
+      <span class="arr">›</span>
+    </button>
+    <button class="notes-entry noun-entry" id="noun-entry">
+      <span style="font-size:26px">📖</span>
+      <span class="nt"><b>名词解释专区</b><span id="noun-entry-sub">六科每科 10 个最可能考的重点名词，共 60 张卡，带记忆口诀，可遮住自测、可搜可复制</span></span>
       <span class="arr">›</span>
     </button>
     <button class="notes-entry" id="wx-entry">
@@ -526,7 +545,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <button class="big-btn" id="ics-btn">📅 导入手机日历提醒<small>六场考试一次导入 · 提前 1 天和提前 1 小时各提醒一次</small></button>
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
-    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 12-27 23:07 更新</p>
+    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释60卡 · 12-27 23:15 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
@@ -818,6 +837,27 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <p class="mode-note" id="fml-count"></p>
     <div id="fml-list"></div>
     <button class="big-btn ghost" id="fml-home">← 返回首页</button>
+  </section>
+
+  <section id="screen-noun" class="hidden">
+    <div class="page-head">
+      <button class="back-btn" id="noun-back" aria-label="返回首页"><span class="back-arrow" aria-hidden="true">←</span>返回首页</button>
+      <h2 class="display" style="font-size:26px;margin:0">📖 名词解释</h2>
+    </div>
+    <div class="notes-hero">
+      <div class="nh-t">六科重点名词，每科只抓 10 个</div>
+      <div class="nh-d">名词解释很多科目都考，这里只挑<b>最可能考的重点名词</b>：六科每科 10 个、共 60 张卡，全部 ★★★ 重点。解释按考试答法写（3–5 句，<b>奶黄波浪线</b>是采分关键词），每张带一句记忆口诀。背的时候点「🙈 全部遮住」先自己默背，再点卡片对答案；可搜可一键复制。</div>
+      <div class="wx-chips" id="noun-chips"></div>
+    </div>
+    <input class="idx-search" id="noun-search" type="search" placeholder="🔎 搜名词，如：挤出效应、特里芬、意境、特征值" aria-label="搜索名词解释">
+    <div class="wx-tabs" role="tablist" aria-label="名词解释科目" id="noun-tabs"></div>
+    <div class="noun-tools">
+      <button class="copy-btn" id="noun-mask-all">🙈 全部遮住自测</button>
+      <button class="copy-btn" id="noun-show-all">👀 全部展开</button>
+    </div>
+    <p class="mode-note" id="noun-count"></p>
+    <div id="noun-list"></div>
+    <button class="big-btn ghost" id="noun-home">← 返回首页</button>
   </section>
 </div>
 
@@ -2241,7 +2281,7 @@ function renderHome(){
 
 function show(screen){
   curScreen = screen;
-  ["home","quiz","summary","book","notes","wenxue","hongguan","jinrong","guomao","xiandai","formula"].forEach(function(s){
+  ["home","quiz","summary","book","notes","wenxue","hongguan","jinrong","guomao","xiandai","formula","noun"].forEach(function(s){
     $("screen-"+s).classList.toggle("hidden", s !== screen);
   });
   window.scrollTo(0,0);
@@ -3201,6 +3241,180 @@ $("fml-search").addEventListener("input", renderFormulaList);
 safe(function(){
   $("formula-entry-sub").textContent = "宏观 · 金融 · 国际贸易 · 线性代数四科共" + fmlTotal() +
     "张公式卡，每张带例题和易错点，可搜可复制";
+});
+
+/* ============ 名词解释专区：六科每科10个重点名词（解释按考试答法+口诀） ============
+   宏观按复习大纲必背名词选10；其余按各科教材核心概念与常考程度挑。 */
+var NOUN_ZONE = [
+{ id:"wenxue", name:"文学鉴赏", short:"文学", icon:"🖋️", color:"#b45309", items:[
+ {h:"意象", kw:"物象 情感 意境", d:"意象是**融入了作者主观情感的客观物象**，是情与景的统一。作者借具体可感的事物寄托情感，如借明月寄相思、借落花叹时光。意象是构成意境的基本单位，赏析诗歌先抓意象再品情感。", m:"带感情的景物，先抓意象再品情。"},
+ {h:"意境", kw:"情景交融 虚实相生 境界", d:"意境是**情景交融、虚实相生**而形成的艺术境界，能引发读者丰富的联想和想象。它由多个意象组合升华而成，如「大漠孤烟直，长河落日圆」的雄浑苍凉。意境有优美与壮美之分，是诗歌审美的核心。", m:"意象组合升华成境界，情景交融。"},
+ {h:"炼字", kw:"锤炼 字眼 点睛", d:"炼字是诗人**精心锤炼最准确、最传神的字词**，使一字成为全句的眼目。如「春风又绿江南岸」的「绿」字化静为动。赏析时要指出炼的是哪个字、好在哪里、表达了什么情感。", m:"一字传神，点睛之笔。"},
+ {h:"用典", kw:"典故 引用 含蓄", d:"用典是**引用历史故事或前人诗句**来含蓄地表达情感、阐明观点。如辛弃疾词中多用典故抒发报国无门之愤。用典能增加作品的文化内涵和表现力，但忌堆砌晦涩。", m:"借古人的故事，说自己的话。"},
+ {h:"抒情", kw:"直接抒情 借景抒情 托物言志", d:"抒情是**直接或间接表达作者情感**的表达方式。直接抒情直抒胸臆，间接抒情包括借景抒情、托物言志、借古讽今等。诗歌以抒情为主，答题要分清抒情方式并点明情感内容。", m:"把感情说出来：直抒或借景托物。"},
+ {h:"叙事", kw:"情节 人物 顺序 倒叙 插叙", d:"叙事是**叙述事件、交代人物和情节**的表达方式，讲究时间、地点、人物、事件等要素。叙述顺序有顺叙、倒叙、插叙、补叙。叙事诗如《孔雀东南飞》以情节推进塑造人物、表达主题。", m:"讲故事交代事，顺序分四种。"},
+ {h:"象征", kw:"借物表意 品格 梅", d:"象征是**借具体事物表现抽象情感或品格**的手法，象征体与被象征的意义之间有内在联系。如梅象征高洁、松象征坚贞、莲象征清廉。与比喻不同，象征的意义更稳定、更具文化约定性。", m:"借物表意，梅高洁、莲清廉。"},
+ {h:"通感", kw:"感官 移觉 红杏枝头春意闹", d:"通感是**沟通不同感官、使感觉相互转化**的修辞手法，又称移觉。如「红杏枝头春意闹」以听觉写视觉。通感能突破感官局限，使描写更生动新颖、富有表现力。", m:"感官串门，眼睛听见声音。"},
+ {h:"互文", kw:"参互见义 上下文 秦时明月汉时关", d:"互文是**上下文互相补充、参互见义**的修辞手法，上下两句看似各说一事，实则互为补充。如「秦时明月汉时关」意为秦汉时的明月和边关。翻译时必须把两句意思合并理解。", m:"上下句互补，合起来才完整。"},
+ {h:"白描", kw:"简练 勾勒 不渲染", d:"白描是**不用渲染烘托、用简练笔墨勾勒形象**的描写手法，源于中国画技法。如鲁迅小说常以白描刻画人物。白描重在传神，以少胜多，与细描、工笔相对。", m:"几笔勾勒，不渲染也传神。"}
+]},
+{ id:"mayuan", name:"马克思主义基本原理", short:"马原", icon:"📕", color:"#dc2626", items:[
+ {h:"物质", kw:"客观实在 唯物论 列宁", d:"物质是**不依赖于人的意识并能为人的意识所反映的客观实在**。物质的唯一特性是客观实在性，它概括了一切客观存在的事物和现象的共同本质。坚持物质第一性是唯物主义的根本立场。", m:"客观实在，不靠意识存在。"},
+ {h:"意识", kw:"人脑 客观世界 主观映象 能动", d:"意识是**人脑的机能和属性，是客观世界的主观映象**。物质决定意识，意识对物质具有能动的反作用，能认识世界并指导实践改造世界。意识是自然界长期发展和社会劳动的产物。", m:"人脑对客观世界的主观映象。"},
+ {h:"实践", kw:"改造世界 认识来源 检验标准", d:"实践是**人类能动地改造客观世界的物质性活动**，具有客观物质性、自觉能动性和社会历史性。实践是认识的来源、动力、目的和检验真理的唯一标准。基本形式有物质生产、社会政治和科学文化实践。", m:"改造世界，认识之源、检验之尺。"},
+ {h:"矛盾", kw:"对立统一 同一性 斗争性", d:"矛盾是**反映事物内部或事物之间对立统一关系的哲学范畴**。矛盾双方既相互依存（同一性）又相互排斥（斗争性），矛盾是事物发展的源泉和动力。矛盾具有普遍性和特殊性，要坚持具体问题具体分析。", m:"对立统一，发展的源泉。"},
+ {h:"辩证否定", kw:"扬弃 自我否定 发展环节", d:"辩证否定是**事物对自身的否定，是发展的环节和联系的环节**，其实质是扬弃——克服旧事物中消极过时的因素，保留积极合理的因素。辩证否定不是全盘抛弃，而是既克服又保留。", m:"自己否定自己，扬弃不是抛弃。"},
+ {h:"生产力", kw:"劳动者 劳动资料 劳动对象 科技", d:"生产力是**人类改造自然、获得物质资料的能力**，由劳动者、劳动资料和劳动对象构成，劳动者是主体性因素。科学技术是第一生产力。生产力决定生产关系，是社会发展的最终决定力量。", m:"改造自然的能力，人是主体、科技第一。"},
+ {h:"生产关系", kw:"所有制 分配 交换 消费", d:"生产关系是**人们在物质生产过程中形成的经济关系**，包括生产资料所有制、生产中人与人的关系和产品分配关系。其中生产资料所有制起决定性作用。生产关系反作用于生产力。", m:"生产中人与人的经济关系，所有制说了算。"},
+ {h:"经济基础", kw:"生产关系总和 统治地位", d:"经济基础是**一定社会中占统治地位的生产关系的总和**。经济基础决定上层建筑的性质和变化，上层建筑反作用于经济基础。经济基础与上层建筑的矛盾运动推动社会发展。", m:"占统治地位的生产关系总和。"},
+ {h:"上层建筑", kw:"意识形态 制度 政治 思想", d:"上层建筑是**建立在一定经济基础之上的意识形态以及与之相适应的制度、组织和设施**，包括政治上层建筑和思想上层建筑。它由经济基础决定，并为经济基础服务、反作用于经济基础。", m:"经济基础之上的制度和意识形态。"},
+ {h:"剩余价值", kw:"雇佣工人 资本家 m/v 剥削", d:"剩余价值是**雇佣工人创造的、被资本家无偿占有的超过劳动力价值的那部分价值**。剩余价值率 m/v 表示剥削程度。追求剩余价值是资本主义生产的直接目的和决定性动机。", m:"工人多创造、被资本家白拿的部分。"}
+]},
+{ id:"guomao", name:"国际贸易学", short:"国贸", icon:"🌏", color:"#2563eb", items:[
+ {h:"比较优势", kw:"比较成本 李嘉图 机会成本 分工", d:"比较优势指**一国生产某种产品的机会成本低于他国**，该国在此产品上具有比较优势。李嘉图比较成本理论认为，即使一国样样占优、另一国样样劣势，两国仍可按「**两优取其重、两劣取其轻**」分工并从贸易中获益。", m:"机会成本低就出口，两优取重、两劣取轻。"},
+ {h:"要素禀赋", kw:"赫克歇尔 俄林 H-O 丰裕 密集", d:"要素禀赋指**一国拥有各种生产要素的相对丰裕程度**，如资本与劳动之比。赫克歇尔—俄林理论认为，一国应出口密集使用其丰裕要素的产品，进口密集使用其稀缺要素的产品。丰裕与密集都是相对概念。", m:"啥要素多，就出口啥密集的产品。"},
+ {h:"贸易条件", kw:"出口价格指数 进口价格指数 TOT 改善 恶化", d:"贸易条件是**出口价格指数与进口价格指数之比**，即贸易条件＝出口价格指数÷进口价格指数×100。指数上升表示贸易条件改善，同量出口能换回更多进口；下降则为恶化。", m:"出口价除进口价，大于100是改善。"},
+ {h:"关税", kw:"海关 从价税 保护 财政收入 福利", d:"关税是**进出口商品经过关境时由海关征收的税**，进口关税最常见。关税能保护国内产业、增加财政收入，但使消费者受损；小国征税的净福利损失是生产和消费扭曲两个三角形。", m:"过关交税，保护产业，净损两三角。"},
+ {h:"配额", kw:"进口配额 数量限制 非关税壁垒 租金", d:"配额（进口配额）是**直接限制进口商品数量**的非关税壁垒。配额抬高国内价格，国内价与世界价的差额形成配额租金，一般归进口商而非政府。配额确定数量、关税确定价格，保护效果更直接。", m:"限量不限价，租金归进口商。"},
+ {h:"出口补贴", kw:"财政补贴 出口 鼓励 反补贴", d:"出口补贴是**政府对出口商品给予的财政补贴**，以降低出口成本、扩大出口。补贴使国内价格高于世界价格，生产者受益、消费者受损、政府承担财政支出，整体福利净损失。", m:"政府贴钱帮出口，生产者赚、政府买单。"},
+ {h:"战略性贸易政策", kw:"不完全竞争 规模经济 利润转移 布兰德 斯宾塞", d:"战略性贸易政策指在**不完全竞争和规模经济**条件下，政府通过补贴等干预手段帮助本国企业夺取超额利润、把利润从外国企业转移到本国。代表理论是布兰德—斯宾塞的利润转移理论。", m:"政府出手，抢寡头企业的超额利润。"},
+ {h:"产业内贸易", kw:"同类产品 规模经济 产品差异", d:"产业内贸易是**一国同时出口和进口同类产品**的贸易现象，主要发生在发达国家之间。它源于规模经济和产品差异化，传统要素禀赋理论难以解释，是新贸易理论的重要内容。", m:"同类产品又进又出，靠差异和规模。"},
+ {h:"里昂惕夫之谜", kw:"投入产出 美国 劳动密集 资本密集", d:"里昂惕夫之谜指里昂惕夫用投入产出法检验发现，**美国出口劳动密集型产品、进口资本密集型产品**，与要素禀赋理论预测相反。这一发现引发了对 H-O 理论的修正，如人力资本说、技术差距论等。", m:"美国该出口资本密集，结果反了。"},
+ {h:"有效保护率", kw:"ERP 名义关税 增值 加工", d:"有效保护率是**关税对国内加工增值部分的保护程度**，ERP＝(t−Σaᵢtᵢ)÷(1−Σaᵢ)，t 为成品关税、aᵢ 为进口料件占比、tᵢ 为料件关税。成品关税高、料件关税低时，有效保护率可远高于名义关税。", m:"保护的是增值，不是成品价。"}
+]},
+{ id:"hongguan", name:"宏观经济学", short:"宏观", icon:"📈", color:"#16a34a", items:[
+ {h:"GDP（国内生产总值）", kw:"最终产品 支出法 流量 地域", d:"GDP 是**一国或地区在一定时期内运用生产要素所生产的全部最终产品和劳务的市场价值**。按支出法 GDP＝C+I+G+(X−M)。只计算最终产品以避免重复计算，是流量概念、地域概念，只算市场活动。", m:"境内一年、最终产品、市场价值。"},
+ {h:"GNP（国民生产总值）", kw:"国民 国外净要素收入 国籍", d:"GNP 是**一国国民在一定时期内运用生产要素所生产的全部最终产品和劳务的市场价值**，是国民概念。GNP＝GDP＋本国居民在国外的要素收入−外国居民在本国的要素收入，即 GDP 加国外净要素收入。", m:"GDP 看地盘，GNP 看国籍。"},
+ {h:"流动性陷阱", kw:"利率极低 货币需求 LM水平 货币政策失效 凯恩斯", d:"流动性陷阱指**利率极低时，人们预期利率只会上升、债券价格只会下跌，宁愿持有货币**，货币需求对利率的弹性无限大，LM 曲线呈水平状。此时增加货币供给不能降低利率，货币政策失效，要靠财政政策。", m:"利率见底钱不出去，货币政策推不动。"},
+ {h:"充分就业", kw:"自然失业率 摩擦性 结构性 周期性", d:"充分就业指**消除了周期性失业、只存在摩擦性失业和结构性失业**的就业状态，对应自然失业率。充分就业不是人人都有工作，失业率不为零。它是宏观经济政策的主要目标之一。", m:"充分≠全部，只剩自然失业。"},
+ {h:"财政政策", kw:"税收 政府支出 扩张 紧缩 自动稳定器", d:"财政政策是**政府通过变动税收和支出调节总需求**以实现宏观目标的政策。经济萧条时用扩张性财政政策（增加支出、减少税收），过热时用紧缩性财政政策。工具包括政府购买、税收和转移支付。", m:"政府花钱收税调需求，萧条扩张、过热紧缩。"},
+ {h:"货币政策", kw:"央行 货币供给 利率 公开市场 准备金 再贴现", d:"货币政策是**中央银行通过调节货币供给量影响利率、进而影响总需求**的政策。三大工具是公开市场操作、法定存款准备金率和再贴现率。扩张性货币政策增加货币供给、降低利率，刺激投资和消费。", m:"央行放水收水调利率，三大工具。"},
+ {h:"挤出效应", kw:"政府支出 利率 私人投资 财政政策", d:"挤出效应指**政府支出增加引起收入上升、货币需求增加、利率上升，从而挤出私人投资**，部分抵消财政扩张效果。LM 曲线越陡、IS 曲线越平坦，挤出效应越大；流动性陷阱时挤出为零。", m:"政府多花→利率涨→挤走私人投资。"},
+ {h:"实际汇率", kw:"名义汇率 竞争力 升值 贬值 价格", d:"实际汇率是**用两国价格水平调整后的汇率**，实际汇率＝名义汇率×外国价格÷本国价格（直接标价法），反映两国商品的相对价格和国际竞争力。实际汇率上升即实际贬值，有利于出口。", m:"名义汇率乘外价除内价，升=贬值利出口。"},
+ {h:"经济周期", kw:"繁荣 衰退 萧条 复苏 潜在产出 波动", d:"经济周期是**经济活动扩张与收缩交替出现的波动**，一般分为繁荣、衰退、萧条、复苏四个阶段。它表现为实际 GDP 围绕潜在产出上下波动，伴随就业、物价等指标的周期性变化。", m:"繁荣衰退萧条复苏，围着潜在产出晃。"},
+ {h:"不可能三位一体", kw:"三元悖论 资本自由流动 汇率稳定 货币政策独立", d:"不可能三位一体（蒙代尔—弗莱明三元悖论）指**资本自由流动、汇率稳定、货币政策独立性三者不可兼得，最多只能同时实现两个**。如我国选择汇率基本稳定和货币政策独立，就必须实行资本管制。", m:"资本自由、汇率稳、货币独立，三选二。"}
+]},
+{ id:"xiandai", name:"线性代数", short:"线代", icon:"📐", color:"#7c3aed", items:[
+ {h:"矩阵", kw:"数表 行列 阶 运算", d:"矩阵是**由 m×n 个数排成的 m 行 n 列的数表**，记作 A=(aᵢⱼ)。矩阵可进行加法、数乘、乘法和转置运算，乘法要求前一个矩阵的列数等于后一个矩阵的行数，一般 AB≠BA。", m:"数排成表，行列定阶，乘法看维度。"},
+ {h:"行列式", kw:"方阵 数 性质 展开", d:"行列式是**n 阶方阵按一定规则确定的一个数**，记作 |A|。两行互换行列式变号，某行乘 k 行列式乘 k，两行成比例行列式为零，且 |AB|=|A||B|、|kA|=kⁿ|A|。", m:"方阵算出一个数，换行变号。"},
+ {h:"逆矩阵", kw:"单位矩阵 可逆 满秩 伴随", d:"若方阵 A 存在方阵 B 使 **AB=BA=E**（E 为单位矩阵），则 B 称为 A 的逆矩阵，记作 A⁻¹。A 可逆的充要条件是 **|A|≠0**，即 A 满秩，且 A⁻¹=(1/|A|)A*。", m:"乘出单位阵，行列式非零才有逆。"},
+ {h:"秩", kw:"阶梯形 非零行 子式 满秩", d:"矩阵的秩是**最高阶非零子式的阶数**，等于化为行阶梯形后非零行的行数，记作 r(A)。r(A)≤min(m,n)，初等变换不改变秩。秩用于判断向量组相关性和方程组解的情况。", m:"阶梯形数非零行，就是秩。"},
+ {h:"线性相关", kw:"线性组合 零向量 向量组 秩", d:"若存在**不全为零的系数**使向量组的线性组合为零向量，则该向量组线性相关；否则线性无关。α₁…αₘ 线性相关⇔r(α₁…αₘ)<m。向量个数大于维数时必线性相关，含零向量的向量组必相关。", m:"能凑出零向量且系数不全零。"},
+ {h:"基础解系", kw:"齐次方程组 通解 n-r 极大无关组", d:"基础解系是**齐次线性方程组解空间的一个极大无关组**，所含向量个数为 n−r(A)，n 为未知数个数。齐次方程组的通解是基础解系的任意线性组合，非齐次通解＝特解＋齐次通解。", m:"齐次通解的骨架，个数＝n−秩。"},
+ {h:"特征值", kw:"特征方程 迹 行列式 λ", d:"若非零向量 x 满足 **Ax=λx**，则 λ 称为矩阵 A 的特征值，由特征方程 |λE−A|=0 求得。全部特征值之和等于 A 的迹，之积等于 |A|，可用来验算。", m:"乘矩阵只伸缩不转向的倍数。"},
+ {h:"特征向量", kw:"非零向量 特征值 对角化", d:"特征向量是**对应于特征值 λ 的非零向量 x**，满足 Ax=λx，由 (λE−A)x=0 求得。特征向量方向在变换下不变、只伸缩；不同特征值的特征向量线性无关。特征向量不能是零向量。", m:"方向不变只伸缩的非零向量。"},
+ {h:"二次型", kw:"二次齐次多项式 对称矩阵 标准形 主轴定理", d:"二次型是 **n 元二次齐次多项式**，可写成 f=xᵀAx，其中 A 为对称矩阵，交叉项系数进矩阵要除以 2。实二次型可用正交变换化为标准形 Σλᵢyᵢ²（主轴定理），λᵢ 为 A 的特征值。", m:"二次齐次式，矩阵对称、交叉除2。"},
+ {h:"正定矩阵", kw:"正定二次型 特征值 顺序主子式", d:"正定矩阵指实对称矩阵 A 对**任意非零向量 x 都有 xᵀAx>0**。A 正定的充要条件是特征值全部大于零，也等价于各阶顺序主子式全部大于零。", m:"怎么代都为正，特征值全正。"}
+]},
+{ id:"jinrong", name:"金融学", short:"金融", icon:"💰", color:"#db2777", items:[
+ {h:"货币", kw:"一般等价物 职能 价值尺度 流通手段", d:"货币是**固定地充当一般等价物的特殊商品**。货币的职能包括价值尺度、流通手段、贮藏手段、支付手段和世界货币，其中价值尺度和流通手段是基本职能。货币的本质是一般等价物。", m:"一般等价物，五大职能。"},
+ {h:"信用", kw:"偿还 付息 借贷 商业信用 银行信用", d:"信用是**以偿还和付息为条件的价值单方面让渡**，即借贷行为。主要形式有商业信用、银行信用、国家信用和消费信用，其中银行信用是现代经济中最主要的信用形式。", m:"借了要还、还要付息。"},
+ {h:"利率", kw:"利息 本金 资金价格 名义 实际", d:"利率是**一定时期内利息额与本金的比率**，是资金的价格。按是否剔除通胀分名义利率与实际利率，实际利率≈名义利率−通货膨胀率。利率影响储蓄、投资和资金配置。", m:"利息除本金，钱的价格。"},
+ {h:"汇率", kw:"兑换 比率 直接标价 间接标价", d:"汇率是**一国货币兑换另一国货币的比率**，即一种货币用另一种货币表示的价格。标价方法有直接标价法和间接标价法。汇率变动影响进出口、资本流动和国际收支。", m:"两种钱的兑换价。"},
+ {h:"直接标价法", kw:"外币 本币 人民币 升值 贬值", d:"直接标价法是**以一定单位的外币为标准，折合多少本币**的标价方法，我国采用此法。如 1 美元＝7.2 元人民币。直接标价法下汇率数字上升，表示外币升值、本币贬值。", m:"1外币＝多少人民币，数字大人民币贬。"},
+ {h:"特里芬悖论", kw:"美元 储备货币 逆差 信心 布雷顿森林", d:"特里芬悖论指**美元作为国际储备货币，要求美国通过逆差向世界输出美元；但逆差扩大又动摇人们对美元的信心**，两者相互矛盾。它是布雷顿森林体系崩溃的根本原因。", m:"要美元就得逆差，逆差又伤信心。"},
+ {h:"格雷欣法则", kw:"劣币驱逐良币 法定货币 收藏", d:"格雷欣法则即**劣币驱逐良币**：当两种实际价值不同的货币同为法定货币时，人们会收藏实际价值高的良币、用实际价值低的劣币支付，良币逐渐退出流通。", m:"坏钱赶走好钱。"},
+ {h:"联系汇率", kw:"港币 美元 7.80 货币发行局 金管局 强方 弱方", d:"联系汇率是**港币与美元按 7.80 联系的货币发行局制度**：发钞银行须缴存等值美元换取负债证明书，港币发行有 100% 美元储备。金管局在强方 7.75 和弱方 7.85 两端干预，使市场汇率在区间内浮动。", m:"7.80 锚美元，7.75/7.85 两端守。"},
+ {h:"货币乘数", kw:"基础货币 现金漏损 准备金率 派生存款", d:"货币乘数是**基础货币扩张为货币供给的倍数**，m=(1+c)/(c+rd+re)，c 为现金漏损率、rd 为法定准备金率、re 为超额准备金率。货币供给＝货币乘数×基础货币，三率任一上升乘数都变小。", m:"基础货币放大几倍，看三个比率。"},
+ {h:"通货膨胀", kw:"物价上涨 购买力 需求拉动 成本推动", d:"通货膨胀是**一般物价水平持续、普遍上涨**的现象，表现为货币贬值、购买力下降。成因主要有需求拉动、成本推动和结构性因素。温和通胀与恶性通胀的影响截然不同。", m:"物价普遍持续涨，钱变毛。"}
+]}
+];
+var nounTab = "wenxue";
+var nounMasked = {};
+function nounTotal(){ return NOUN_ZONE.reduce(function(n, s){ return n + s.items.length; }, 0); }
+function nounPlain(subj, it){
+  return "【" + subj.name + " · " + it.h + "】★★★重点\n" +
+    it.d.replace(/\*\*/g, "") + "\n口诀：" + it.m;
+}
+function nounSetCard(card, masked){
+  card.querySelector(".noun-cover").classList.toggle("hidden", !masked);
+  card.querySelector(".noun-body").classList.toggle("hidden", masked);
+}
+function renderNounList(){
+  var kw = ($("noun-search").value || "").trim().toLowerCase();
+  var rows = [];
+  NOUN_ZONE.forEach(function(subj){
+    if (!kw && subj.id !== nounTab) return;
+    subj.items.forEach(function(it){
+      if (kw){
+        var hay = (subj.name + " " + it.h + " " + it.d + " " + it.m + " " + (it.kw || "")).toLowerCase();
+        if (hay.indexOf(kw) < 0) return;
+      }
+      rows.push({ subj:subj, it:it });
+    });
+  });
+  var cur = NOUN_ZONE.filter(function(s){ return s.id === nounTab; })[0];
+  $("noun-count").innerHTML = kw
+    ? "六科里找到 <b>" + rows.length + " 张</b>名词卡（共" + nounTotal() + "张），点标签可回到按科目看。"
+    : "<b>" + cur.name + "</b> · 10 个重点名词，全部 ★★★。先看解释背一遍，再点「全部遮住自测」默背对答案。";
+  var box = $("noun-list"); box.innerHTML = "";
+  if (!rows.length){
+    box.innerHTML = '<div class="empty">没找到这个名词，换个关键词试试<br>（如：汇率、矛盾、意境、秩）</div>';
+    return;
+  }
+  rows.forEach(function(r){
+    var it = r.it, key = r.subj.id + ":" + it.h, card = document.createElement("div");
+    card.className = "fml-card key";
+    card.setAttribute("data-noun-key", key);
+    card.innerHTML =
+      '<div class="fml-head"><b>' + esc(it.h) + '</b>' +
+      (kw ? '<span class="fml-subj" style="background:' + r.subj.color + '">' + esc(r.subj.name) + '</span>' : '') +
+      '<span class="fml-lv lv3">★★★ 重点</span>' +
+      '<button class="copy-btn" data-copy="' + esc(nounPlain(r.subj, it)) + '">📋 复制</button></div>' +
+      '<button class="noun-cover" aria-label="点开看' + esc(it.h) + '的解释">🙈 先自己默背一遍，点开对答案</button>' +
+      '<div class="noun-body"><div class="noun-def">' + tplHtml(it.d) + '</div>' +
+      '<div class="fml-row"><span class="lb">🧠 口诀</span><span class="bd">' + tplHtml(it.m) + '</span></div>' +
+      '<button class="noun-hide">🙈 遮住这张自测</button></div>';
+    nounSetCard(card, !!nounMasked[key]);
+    card.querySelector(".noun-cover").onclick = function(){
+      nounMasked[key] = false; nounSetCard(card, false); beep([880], .06);
+    };
+    card.querySelector(".noun-hide").onclick = function(){
+      nounMasked[key] = true; nounSetCard(card, true); beep([660], .06);
+    };
+    box.appendChild(card);
+  });
+  bindCopyBtns(box);
+}
+function renderNoun(){
+  $("noun-chips").innerHTML = NOUN_ZONE.map(function(s){
+    return '<span class="ns">' + s.icon + ' ' + esc(s.name) + ' <b>' + s.items.length + ' 个</b></span>';
+  }).join("") + '<span class="ns">合计 <b>' + nounTotal() + ' 张</b></span>';
+  $("noun-tabs").innerHTML = NOUN_ZONE.map(function(s){
+    return '<button class="wx-tab' + (s.id === nounTab ? " on" : "") + '" data-noun-tab="' + s.id +
+      '" role="tab" aria-selected="' + (s.id === nounTab) + '"><span class="t">' + s.icon + ' ' + esc(s.short) +
+      '</span><span class="d">' + s.items.length + ' 个重点名词</span></button>';
+  }).join("");
+  $("noun-tabs").querySelectorAll("[data-noun-tab]").forEach(function(btn){
+    btn.onclick = function(){
+      nounTab = btn.getAttribute("data-noun-tab");
+      $("noun-search").value = "";
+      renderNoun(); beep([880], .06);
+    };
+  });
+  renderNounList();
+}
+$("noun-entry").onclick = function(){ renderNoun(); show("noun"); beep([880], .08); };
+$("noun-back").onclick = function(){ renderHome(); show("home"); };
+$("noun-home").onclick = function(){ renderHome(); show("home"); };
+$("noun-search").addEventListener("input", renderNounList);
+$("noun-mask-all").onclick = function(){
+  $("noun-list").querySelectorAll("[data-noun-key]").forEach(function(card){
+    nounMasked[card.getAttribute("data-noun-key")] = true;
+    nounSetCard(card, true);
+  });
+  beep([660], .06); toast("已全部遮住，逐张默背点开对答案 🙈");
+};
+$("noun-show-all").onclick = function(){
+  $("noun-list").querySelectorAll("[data-noun-key]").forEach(function(card){
+    nounMasked[card.getAttribute("data-noun-key")] = false;
+    nounSetCard(card, false);
+  });
+  beep([880], .06);
+};
+safe(function(){
+  $("noun-entry-sub").textContent = "六科每科10个最可能考的重点名词，共" + nounTotal() +
+    "张卡，带记忆口诀，可遮住自测、可搜可复制";
 });
 
 function openHub(which){
