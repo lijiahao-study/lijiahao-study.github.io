@@ -451,6 +451,40 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .noun-tools{display:flex;gap:8px;margin-top:12px}
 .noun-tools .copy-btn{margin-left:0;padding:10px 16px;font-size:14px}
 .version-note{color:var(--sub);font-size:12px;text-align:center;margin:16px 2px 0;opacity:.85}
+/* ===== 战绩备份：首页底部低调入口 + 页内弹窗（不用 confirm，微信里也能用） ===== */
+.backup-entry{display:block;margin:22px auto 0;background:none;border:none;color:var(--sub);
+  font-size:13px;font-weight:700;padding:10px 18px;min-height:44px;text-decoration:underline;
+  text-underline-offset:3px;text-decoration-color:var(--line)}
+.backup-entry:active{color:var(--ink)}
+.backup-modal{position:fixed;inset:0;z-index:45;background:rgba(20,35,28,.55);
+  display:flex;align-items:flex-end;justify-content:center}
+.backup-card{background:var(--card);color:var(--ink);width:100%;max-width:600px;max-height:92vh;
+  overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (min-width:640px){.backup-modal{align-items:center;padding:20px}.backup-card{border-radius:24px}}
+.backup-card h2{font-size:21px;margin:0}
+.backup-card .bk-sub{color:var(--sub);font-size:13.5px;line-height:1.65;margin:6px 0 0}
+.backup-card h3{font-size:15.5px;margin:20px 0 8px}
+.backup-text{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 12px;
+  font-size:12.5px;line-height:1.55;background:var(--bg);color:var(--ink);font-family:inherit;
+  word-break:break-all;resize:vertical}
+.backup-text:focus{outline:2px solid var(--naiwa-deep);outline-offset:1px}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bk-btn{border-radius:14px;padding:13px 8px;font-size:15px;font-weight:900;min-height:50px;
+  background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);text-align:center}
+.bk-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+.bk-btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.bk-btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.bk-btn.coral{background:var(--red);box-shadow:0 4px 0 var(--red-d)}
+.bk-btn.coral:active{box-shadow:0 1px 0 var(--red-d)}
+.bk-btn.full{width:100%;margin-top:10px}
+.bk-msg{font-size:13.5px;line-height:1.65;margin:12px 2px 0;min-height:22px;font-weight:700}
+.bk-msg.err{color:var(--red-d)}
+@media (prefers-color-scheme:dark){.bk-msg.err{color:var(--red)}}
+.bk-msg.ok{color:var(--green-d)}
+@media (prefers-color-scheme:dark){.bk-msg.ok{color:var(--green)}}
+.bk-confirm{margin-top:14px;background:var(--red-bg);border:2px solid var(--red);
+  border-radius:16px;padding:14px}
+.bk-confirm p{margin:0;font-size:15px;line-height:1.65;font-weight:700}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   #crawler{display:none!important}
@@ -537,7 +571,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <button class="big-btn ghost" id="wrong-btn">📕 只刷错题<small id="wrong-btn-sub">错题本还是空的，先刷一组</small></button>
       <button class="big-btn ghost" id="book-btn">📖 看错题本<small>复习错在哪</small></button>
     </div>
-    <p class="foot-note" id="pool-note">马原题池用的是校准版答案（已逐题按教材核对），不是知到页面那套乱标的参考答案。战绩和错题本按科目分开记，自动保存在这台手机上，关掉重开接着刷；换手机或清浏览器数据会清零。</p>
+    <p class="foot-note" id="pool-note">马原题池用的是校准版答案（已逐题按教材核对），不是知到页面那套乱标的参考答案。战绩和错题本按科目分开记，自动保存在这台手机上，关掉重开接着刷；换手机或清浏览器数据会清零，换之前先用首页底部的「战绩备份」导出来。</p>
     <div class="sec-title">🗓 期末考试 <span class="hint">六门 · 按考试日期排</span></div>
     <div class="exam-panel">
       <div id="exam-next"><div class="exam-next-label">下一场考试</div><div class="exam-next-name">文学鉴赏</div><div class="exam-next-meta">1月4日周一 14:00-16:00</div></div>
@@ -545,7 +579,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <button class="big-btn" id="ics-btn">📅 导入手机日历提醒<small>六场考试一次导入 · 提前 1 天和提前 1 小时各提醒一次</small></button>
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
-    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个老师划的范围）· 12-27 23:41 更新</p>
+    <button class="backup-entry" id="backup-entry">💾 战绩备份 · 换手机搬战绩</button>
+    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个老师划的范围）· 新增战绩备份 · 12-28 15:01 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
@@ -862,6 +897,35 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <div id="noun-list"></div>
     <button class="big-btn ghost" id="noun-home">← 返回首页</button>
   </section>
+</div>
+
+<div class="backup-modal hidden" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+  <div class="backup-card">
+    <h2 id="backup-title">💾 战绩备份</h2>
+    <p class="bk-sub">战绩、错题本和设置都存在这台手机里。换手机或清浏览器数据前先导出一份，到了新手机再导入，接着刷。</p>
+    <h3>导出本机战绩</h3>
+    <textarea class="backup-text" id="backup-export-text" rows="4" readonly aria-label="导出的备份文本"></textarea>
+    <div class="bk-row">
+      <button class="bk-btn" id="backup-copy-btn">📋 一键复制</button>
+      <button class="bk-btn ghost" id="backup-download-btn">⬇️ 下载 .json 文件</button>
+    </div>
+    <h3>导入备份恢复</h3>
+    <textarea class="backup-text" id="backup-import-text" rows="4" placeholder="把之前复制的备份文本粘贴到这里" aria-label="粘贴备份文本"></textarea>
+    <div class="bk-row">
+      <button class="bk-btn ghost" id="backup-file-btn">📂 选择备份文件</button>
+      <button class="bk-btn" id="backup-import-btn">导入这段文本</button>
+    </div>
+    <input type="file" id="backup-file" accept=".json,application/json,text/plain" class="hidden">
+    <div class="bk-confirm hidden" id="backup-confirm">
+      <p id="backup-confirm-text">将覆盖本机现有战绩，确定导入吗？</p>
+      <div class="bk-row">
+        <button class="bk-btn ghost" id="backup-cancel-btn">取消</button>
+        <button class="bk-btn coral" id="backup-ok-btn">确认覆盖</button>
+      </div>
+    </div>
+    <p class="bk-msg" id="backup-msg" aria-live="polite"></p>
+    <button class="bk-btn ghost full" id="backup-close-btn">关闭</button>
+  </div>
 </div>
 
 <div id="crawler" aria-hidden="true">
@@ -2269,7 +2333,7 @@ function renderHome(){
     : curSubject.id === "jinrong"
     ? "金融学以学习通原题为主：第一章9题+第二章20题共29道原题（含2道汇率计算，标出处），其余章节仿真补充并标注；公式速记在金融学专区。"
     : curSubject.short + "题池共 " + (curSubject.questions||[]).length + " 题。")
-    + "战绩和错题本按科目分开记，自动保存在这台手机上，关掉重开接着刷；换手机或清浏览器数据会清零。"
+    + "战绩和错题本按科目分开记，自动保存在这台手机上，关掉重开接着刷；换手机或清浏览器数据会清零，换之前先用首页底部的「战绩备份」导出来。"
     + (storageOK ? "" : "（当前浏览器不让保存，关掉会清零，建议换微信/系统浏览器打开）");
   setMascot("hero-mascot", 76, "normal");
   $("hero-mascot").classList.add("bob");
@@ -3525,6 +3589,201 @@ document.addEventListener("keydown", function(e){
     var q = round.list[round.idx];
     if (q.t === "多选" && Object.keys(selected).length) judge(q, null);
   }
+});
+
+/* ============ 战绩备份（导出/导入本机 shuati-v1: 数据） ============
+   只读写既有 shuati-v1:<科目id>、shuati-v1:<科目>-self、shuati-v1:settings，
+   不改键名、不改数据结构。导入先全量校验，校验不过绝不写入；
+   校验通过先页内弹窗确认，写入失败回滚到导入前。 */
+var backupPending = null;
+function backupMsg(text, kind){
+  var m = $("backup-msg");
+  m.textContent = text || "";
+  m.className = "bk-msg" + (kind ? " " + kind : "");
+}
+function collectBackup(){
+  var out = {}, n = 0;
+  if (!storageOK) return { data:out, count:0 };
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf("shuati-v1:") === 0){ out[k] = localStorage.getItem(k); n++; }
+    }
+  } catch(e){}
+  return { data:out, count:n };
+}
+function refreshBackupExport(){
+  var r = collectBackup();
+  $("backup-export-text").value = JSON.stringify(r.data);
+  return r.count;
+}
+function openBackup(){
+  backupPending = null;
+  $("backup-confirm").classList.add("hidden");
+  var n = refreshBackupExport();
+  backupMsg(n ? "本机共有 " + n + " 项战绩数据，复制或下载上面的文本保存好。"
+              : "本机还没有战绩数据，先刷一组再来备份。", n ? "ok" : "");
+  $("backup-modal").classList.remove("hidden");
+}
+function closeBackup(){
+  $("backup-modal").classList.add("hidden");
+  backupPending = null;
+  $("backup-confirm").classList.add("hidden");
+}
+/* 校验备份文本：只接受 shuati-v1: 开头的键，值须为合法 JSON 对象。
+   返回 {entries:{键:原始字符串}, count} 或 {error}，校验阶段不写任何数据。 */
+function parseBackup(text){
+  if (!text || !String(text).trim())
+    return { error:"先粘贴备份文本，或选择备份文件。" };
+  if (String(text).length > 5000000)
+    return { error:"这段文本太大了，不像战绩备份，已取消导入，本机战绩没动。" };
+  var obj;
+  try { obj = JSON.parse(text); }
+  catch(e){ return { error:"格式不对：这不是合法的备份文本，本机战绩没动。" }; }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj))
+    return { error:"格式不对：备份应该是一段 {\"shuati-v1:...\": ...} 文本，本机战绩没动。" };
+  var keys = Object.keys(obj);
+  if (!keys.length)
+    return { error:"这份备份是空的，没有可导入的战绩，本机战绩没动。" };
+  if (keys.length > 100)
+    return { error:"备份里项目太多了，不像战绩备份，已取消导入，本机战绩没动。" };
+  var entries = {};
+  for (var i = 0; i < keys.length; i++){
+    var k = keys[i];
+    if (!/^shuati-v1:[A-Za-z0-9_-]+$/.test(k))
+      return { error:"备份里有不认识的项目「" + k + "」，已取消导入，本机战绩没动。" };
+    var v = obj[k], raw;
+    if (typeof v === "string"){
+      var parsed;
+      try { parsed = JSON.parse(v); }
+      catch(e2){ return { error:"备份里「" + k + "」的内容损坏了，已取消导入，本机战绩没动。" }; }
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+        return { error:"备份里「" + k + "」的内容不对，已取消导入，本机战绩没动。" };
+      raw = v;
+    } else if (v && typeof v === "object" && !Array.isArray(v)){
+      raw = JSON.stringify(v);
+    } else {
+      return { error:"备份里「" + k + "」的内容不对，已取消导入，本机战绩没动。" };
+    }
+    entries[k] = raw;
+  }
+  return { entries:entries, count:keys.length };
+}
+function askImport(text){
+  var r = parseBackup(text);
+  if (r.error){
+    backupPending = null;
+    $("backup-confirm").classList.add("hidden");
+    backupMsg(r.error, "err");
+    return;
+  }
+  backupPending = r.entries;
+  $("backup-confirm-text").textContent =
+    "校验通过，备份里有 " + r.count + " 项。将覆盖本机现有战绩（备份里没有的科目不会动），确定导入吗？";
+  $("backup-confirm").classList.remove("hidden");
+  backupMsg("");
+  try { $("backup-confirm").scrollIntoView({ block:"nearest" }); } catch(e){}
+}
+function applyImport(){
+  if (!backupPending) return;
+  if (!storageOK){
+    backupMsg("这台手机的浏览器不让存数据，导入不了。换系统浏览器打开再试。", "err");
+    return;
+  }
+  var entries = backupPending, before = {};
+  try {
+    Object.keys(entries).forEach(function(k){ before[k] = localStorage.getItem(k); });
+    Object.keys(entries).forEach(function(k){ localStorage.setItem(k, entries[k]); });
+  } catch(e){
+    try {
+      Object.keys(before).forEach(function(k){
+        if (before[k] === null) localStorage.removeItem(k);
+        else localStorage.setItem(k, before[k]);
+      });
+    } catch(e2){}
+    backupMsg("导入失败，本机战绩已恢复原样，没被改动。", "err");
+    return;
+  }
+  backupPending = null;
+  backupMsg("导入成功，正在刷新…", "ok");
+  toast("战绩已恢复 🎉");
+  setTimeout(function(){ location.reload(); }, 600);
+}
+safe(function(){
+  $("backup-entry").onclick = function(){ openBackup(); beep([880], .06); };
+  $("backup-close-btn").onclick = closeBackup;
+  $("backup-modal").addEventListener("click", function(e){
+    if (e.target === this) closeBackup();
+  });
+  $("backup-copy-btn").onclick = function(){
+    var text = $("backup-export-text").value, btn = this;
+    function done(ok){
+      if (ok){
+        var old = btn.textContent;
+        btn.textContent = "已复制 ✓";
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+        backupMsg("备份文本已复制，粘贴到备忘录或发给自己保存好。", "ok");
+        beep([988], .08);
+      } else {
+        $("backup-export-text").focus();
+        $("backup-export-text").select();
+        backupMsg("自动复制失败，文本已全选，长按复制即可。", "err");
+      }
+    }
+    function fallback(){
+      try {
+        $("backup-export-text").focus();
+        $("backup-export-text").select();
+        done(!!document.execCommand("copy"));
+      } catch(e){ done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    else fallback();
+  };
+  $("backup-download-btn").onclick = function(){
+    try {
+      var d = new Date();
+      var name = "刷题战绩备份-" + d.getFullYear() +
+        ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + ".json";
+      var blob = new Blob([$("backup-export-text").value], { type:"application/json;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      backupMsg("备份文件已生成。微信里下不了文件的话，用左边的一键复制。", "ok");
+    } catch(e){
+      backupMsg("当前浏览器不支持下载文件，用左边的一键复制保存。", "err");
+    }
+  };
+  $("backup-import-btn").onclick = function(){ askImport($("backup-import-text").value); };
+  $("backup-file-btn").onclick = function(){ $("backup-file").click(); };
+  $("backup-file").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    this.value = "";
+    if (!f) return;
+    if (f.size > 5000000){
+      backupMsg("这个文件太大了，不像战绩备份，已取消导入，本机战绩没动。", "err");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(){
+      $("backup-import-text").value = String(reader.result || "");
+      askImport($("backup-import-text").value);
+    };
+    reader.onerror = function(){
+      backupMsg("文件读不了，换个方式：把备份文本粘贴到上面再导入。本机战绩没动。", "err");
+    };
+    reader.readAsText(f);
+  });
+  $("backup-cancel-btn").onclick = function(){
+    backupPending = null;
+    $("backup-confirm").classList.add("hidden");
+    backupMsg("已取消导入，本机战绩没动。");
+  };
+  $("backup-ok-btn").onclick = applyImport;
 });
 
 $("ics-btn").onclick = downloadICS;
