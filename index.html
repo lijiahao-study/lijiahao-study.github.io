@@ -63,6 +63,16 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 @media (prefers-color-scheme:dark){.speech b{color:var(--green)}}
 .sec-title{font-size:15px;font-weight:900;margin:22px 2px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sec-title .hint{font-weight:500;color:var(--sub);font-size:12.5px}
+.today-first{display:flex;width:100%;text-align:left;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;background:linear-gradient(135deg,var(--naiwa-bg),var(--card) 68%);border:2px solid var(--naiwa-deep);border-radius:18px;box-shadow:0 4px 0 var(--naiwa-deep);transition:transform .12s,box-shadow .12s}
+.today-first:active{transform:translateY(3px);box-shadow:0 1px 0 var(--naiwa-deep)}
+.today-first .tf-main{flex:1;min-width:0}
+.today-first .tf-title{font-weight:900;font-size:16.5px;line-height:1.35}
+.today-first .tf-sub{color:var(--sub);font-size:13.5px;line-height:1.55;margin-top:3px}
+.today-first .tf-side{flex:none;text-align:center}
+.today-first .tf-count{font-size:26px;font-weight:900;line-height:1.05;color:var(--red)}
+.today-first .tf-count small{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-top:1px}
+.today-first .tf-go{font-weight:900;font-size:14px;color:var(--green-d);white-space:nowrap;margin-top:5px}
+@media (prefers-color-scheme:dark){.today-first .tf-go{color:var(--green)}}
 .exam-panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 .exam-next-label{font-size:12.5px;font-weight:900;color:var(--green-d);letter-spacing:.04em}
 @media (prefers-color-scheme:dark){.exam-next-label{color:var(--green)}}
@@ -508,6 +518,16 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     </div>
     <div class="speech" id="hero-speech"><b>点科目卡片直接开刷</b>，一组 20 题只要几分钟。时间紧就切「⭐ 重点速刷」，只抓必背高频。</div>
     <noscript><div class="speech" style="margin-top:10px">当前打开方式禁用了脚本，刷题功能用不了。请用手机自带浏览器（Safari / 系统浏览器）打开这个文件再刷。</div></noscript>
+    <button class="today-first" id="today-first" aria-label="今日先刷">
+      <span class="tf-main">
+        <span class="tf-title" id="tf-title">🐸 今日先刷</span>
+        <span class="tf-sub" id="tf-sub" style="display:block">错题本空空的，先来一组 20 题热热身，答错的会自动收进来。</span>
+      </span>
+      <span class="tf-side">
+        <span class="tf-count" id="tf-count" style="display:none">0<small>道错题</small></span>
+        <span class="tf-go" id="tf-go" style="display:block">选科目 ↓</span>
+      </span>
+    </button>
     <div class="sec-title">选科目 <span class="hint">期末六门，按考试日期排 · 点卡片直接开始刷</span></div>
     <div class="subjects" id="subjects"><button class="subject"><span class="badge">点我进专区</span><div class="ic">🖋️</div><div class="nm">文学鉴赏</div><div class="exam">🗓 1月4日周一 14:00-16:00<br><span class="days">⏳ 还有 8 天</span></div><div class="meta">开卷考 · 模板速背+仿真题+范文</div><div class="go">进专区背模板 →</div></button><button class="subject on"><span class="badge">点我开刷</span><div class="ic">📕</div><div class="nm">马克思主义基本原理</div><div class="exam">🗓 1月5日周二 10:10-12:10<br><span class="days">⏳ 还有 9 天</span></div><div class="meta">校准版题池 · 去重后 279 题 · 单选 148 / 多选 131 · ⭐重点 70 题</div><div class="go">开始刷题 →</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">🌏</div><div class="nm">国际贸易学</div><div class="exam">🗓 1月5日周二 16:10-18:10<br><span class="days">⏳ 还有 9 天</span></div><div class="meta">已上线 · 点卡片进专区</div><div class="go">进专区复习 →</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">📈</div><div class="nm">宏观经济学</div><div class="exam">🗓 1月6日周三 14:00-16:00<br><span class="days">⏳ 还有 10 天</span></div><div class="meta">按复习大纲 · 题库+公式+名词解释</div><div class="go">进专区复习 →</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">📐</div><div class="nm">线性代数</div><div class="exam">🗓 1月7日周四 14:00-16:00<br><span class="days">⏳ 还有 11 天</span></div><div class="meta">已上线 · 点卡片进专区</div><div class="go">进专区复习 →</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">💰</div><div class="nm">金融学</div><div class="exam">🗓 1月8日周五 10:10-12:10<br><span class="days">⏳ 还有 12 天</span></div><div class="meta">学习通原题29题 + 仿真补充</div><div class="go">进专区复习 →</div></button></div>
     <button class="notes-entry formula-entry" id="formula-entry">
@@ -580,7 +600,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
     <button class="backup-entry" id="backup-entry">💾 战绩备份 · 换手机搬战绩</button>
-    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个老师划的范围）· 新增战绩备份 · 12-28 15:01 更新</p>
+    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个老师划的范围）· 新增今日先刷弱项提示 · 12-29 15:00 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
@@ -2308,8 +2328,50 @@ function renderStartBtn(){
     (n < 20 ? " · 这个板块只有 " + pool.length + " 题，全刷" : "") + " · 答错自动进错题本</small>";
 }
 
+/* 今日先刷：只读各科已加载的错题本（启动时从 shuati-v1:<科目id> 读入 store），
+   不写 localStorage、不改键名与进度/错题本逻辑；点击与点科目卡片走同一入口。 */
+function renderTodayFirst(){
+  var card = $("today-first");
+  if (!card) return;
+  var best = null, bestN = 0, withWrong = [];
+  SUBJECTS.forEach(function(s){
+    var st = store[s.id];
+    var n = (st && st.wrongBook) ? Object.keys(st.wrongBook).length : 0;
+    if (!isFinite(n) || n < 0) n = 0;
+    if (n > 0) withWrong.push({ s:s, n:n });
+    if (n > bestN){ bestN = n; best = s; }
+  });
+  if (best){
+    var others = withWrong.filter(function(x){ return x.s.id !== best.id; })
+      .map(function(x){ return x.s.short + " " + x.n + " 道"; });
+    $("tf-title").textContent = "🐸 今日先刷 · " + best.name;
+    $("tf-sub").textContent = best.name + "错题本里有 " + bestN + " 道，先把它们清掉最划算。" +
+      (others.length ? "其他错题：" + others.join(" · ") + "。" : "清完这一门，错题本就见底了。");
+    var count = $("tf-count");
+    count.style.display = "block";
+    count.innerHTML = bestN + "<small>道错题</small>";
+    $("tf-go").textContent = "去刷 →";
+    card.setAttribute("aria-label", "今日先刷：" + best.name + "，错题本里有 " + bestN + " 道，点我去刷");
+    card.onclick = function(){
+      curSubject = best; curBlock = "全部";
+      if (best.hub){ openHub(best.hub); return; }
+      startRound(curMode);
+    };
+  } else {
+    $("tf-title").textContent = "🐸 今日先刷";
+    $("tf-sub").textContent = "错题本空空的，先来一组 20 题热热身，答错的会自动收进来。";
+    $("tf-count").style.display = "none";
+    $("tf-go").textContent = "选科目 ↓";
+    card.setAttribute("aria-label", "今日先刷：错题本是空的，点我去选科目");
+    card.onclick = function(){
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("subjects").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"start" });
+    };
+  }
+}
+
 function renderHome(){
-  safe(renderExam); safe(renderSubjects); safe(renderMode); safe(renderBlocks); safe(renderStartBtn);
+  safe(renderExam); safe(renderSubjects); safe(renderTodayFirst); safe(renderMode); safe(renderBlocks); safe(renderStartBtn);
   var st = subjectStore();
   $("cur-subject-name").textContent = curSubject.short;
   $("st-xp").textContent = st.xp;
