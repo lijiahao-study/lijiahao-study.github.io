@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>音标小站 · 跟小猫头鹰学发音</title>
+<style>
+:root{
+  --bg:#e8f6ff; --bg2:#fff6d9; --card:#ffffff; --ink:#243447; --muted:#6b7d90;
+  --green:#3fbf2f; --green-d:#2c9a1f; --yellow:#ffc61a; --yellow-d:#e0a400;
+  --pink:#ff7bac; --pink-d:#e7548c; --blue:#2fb3ff; --blue-d:#1593dd;
+  --purple:#9b6bff; --purple-d:#7c4de0; --orange:#ff8a3d; --orange-d:#e56f22;
+  --red:#ff5a5a; --line:#d8ecfa; --shadow:rgba(36,84,120,.14);
+  --nav:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#132233; --bg2:#1b2d42; --card:#1e3249; --ink:#f2f8ff; --muted:#a9bfd3;
+    --line:#2c465f; --shadow:rgba(0,0,0,.35); --nav:#1a2c40; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 130%);color:var(--ink);
+  min-height:100vh;padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button{min-height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.hbar{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px}
+.hbar .brand{font-weight:900;font-size:18px;letter-spacing:.5px;margin-right:auto;display:flex;align-items:center;gap:7px}
+.pill{display:flex;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);
+  border-radius:999px;padding:4px 11px;font-weight:900;font-size:15px;box-shadow:0 3px 0 var(--shadow)}
+.pill.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.22) rotate(-3deg)}}
+/* ---------- generic ---------- */
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;box-shadow:0 5px 0 var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:900;font-size:17px;
+  color:#fff;background:var(--green);border-radius:18px;padding:13px 22px;box-shadow:0 5px 0 var(--green-d);
+  transition:transform .08s,box-shadow .08s;min-height:52px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green-d)}
+.btn.blue{background:var(--blue);box-shadow:0 5px 0 var(--blue-d)} .btn.blue:active{box-shadow:0 1px 0 var(--blue-d)}
+.btn.pink{background:var(--pink);box-shadow:0 5px 0 var(--pink-d)} .btn.pink:active{box-shadow:0 1px 0 var(--pink-d)}
+.btn.yellow{background:var(--yellow);color:#6b4d00;box-shadow:0 5px 0 var(--yellow-d)} .btn.yellow:active{box-shadow:0 1px 0 var(--yellow-d)}
+.btn.purple{background:var(--purple);box-shadow:0 5px 0 var(--purple-d)} .btn.purple:active{box-shadow:0 1px 0 var(--purple-d)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--shadow)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--shadow)}
+.btn.big{width:100%;font-size:19px;padding:16px}
+.btn:disabled{opacity:.45;pointer-events:none}
+h2.sec{font-size:21px;font-weight:900;margin:26px 2px 4px}
+p.sub{color:var(--muted);margin:0 2px 12px;font-size:14.5px;line-height:1.55}
+.tag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;color:#fff}
+.progress{height:18px;background:var(--line);border-radius:999px;overflow:hidden;position:relative}
+.progress>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),#7ee05a);
+  transition:width .7s cubic-bezier(.34,1.4,.5,1);position:relative}
+.progress>i::after{content:"";position:absolute;inset:3px 6px auto 6px;height:5px;border-radius:99px;background:rgba(255,255,255,.55)}
+/* ---------- hero / mascot ---------- */
+.hero{margin-top:16px;padding:18px;display:flex;gap:14px;align-items:center;overflow:hidden;position:relative}
+.hero .mascot{flex:0 0 108px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-2deg)}}
+.bubble{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:12px 14px;position:relative;flex:1}
+.bubble::before{content:"";position:absolute;left:-10px;top:34px;border:6px solid transparent;border-right-color:var(--line)}
+.bubble b{font-size:17px}
+.bubble p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.goalrow{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 18px}
+.goalrow .progress{flex:1}
+.goalrow b{white-space:nowrap}
+/* ---------- path map ---------- */
+.banner{margin:26px 0 6px;border-radius:20px;padding:14px 18px;color:#fff;box-shadow:0 5px 0 var(--shadow)}
+.banner h3{margin:0;font-size:19px;font-weight:900}
+.banner p{margin:3px 0 0;font-size:13.5px;opacity:.95;line-height:1.5}
+.path{position:relative;padding:14px 0 4px}
+.path::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;border-radius:99px;
+  background:repeating-linear-gradient(180deg,var(--line) 0 14px,transparent 14px 26px)}
+.node-row{display:flex;justify-content:center;margin:16px 0;position:relative}
+.node{width:92px;height:92px;border-radius:50%;color:#fff;font-size:38px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;position:relative;transition:transform .15s;z-index:1}
+.node:active{transform:scale(.93)}
+.node small{font-size:11px;font-weight:900;margin-top:1px}
+.node.locked{background:#b9c9d6!important;box-shadow:0 7px 0 #93a9ba!important;color:#eef5fa}
+.node .stars{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:15px;letter-spacing:1px;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.node .start-tag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--card);
+  color:var(--green-d);border:2px solid var(--line);font-weight:900;font-size:13px;border-radius:12px;padding:4px 12px;
+  animation:bob 1.6s ease-in-out infinite;white-space:nowrap;box-shadow:0 3px 0 var(--shadow)}
+.node-label{text-align:center;font-weight:800;font-size:14.5px;margin-top:6px;position:relative;z-index:1}
+.node-label span{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:1px}
+.off-l{transform:translateX(-74px)} .off-r{transform:translateX(74px)}
+@media(max-width:420px){.off-l{transform:translateX(-56px)}.off-r{transform:translateX(56px)}}
+/* ---------- phoneme grid / table ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:11px}
+.pcard{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;
+  padding:10px 6px 9px;text-align:center;transition:transform .12s;position:relative;min-height:118px}
+.pcard:active{transform:scale(.95)}
+.pcard .sym{font-size:31px;font-weight:900;line-height:1.15;font-family:"Segoe UI","Noto Sans",sans-serif}
+.pcard .cn{color:var(--muted);font-size:12.5px;font-weight:700}
+.pcard .mouth-mini{width:52px;height:42px;margin:2px auto 0}
+.pcard .master{position:absolute;top:6px;right:8px;font-size:13px}
+.pairbox{padding:14px 16px;margin:12px 0}
+.pair-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1.5px dashed var(--line)}
+.pair-row:last-child{border-bottom:none}
+.pair-chip{flex:1;border-radius:14px;padding:8px 4px;text-align:center;font-weight:900;font-size:20px;color:#fff;min-height:48px}
+.pair-chip small{display:block;font-size:11px;font-weight:700;opacity:.95}
+.pair-vs{font-weight:900;color:var(--muted);font-size:13px}
+/* ---------- lesson flip card ---------- */
+.flip-wrap{perspective:1200px;margin:14px 0}
+.flip{position:relative;transition:transform .65s cubic-bezier(.34,1.25,.5,1);transform-style:preserve-3d;min-height:372px}
+.flip:not(.flipped) .face.back{visibility:hidden}
+.flip.flipped .face:not(.back){visibility:hidden}
+.flip.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--card);border:2.5px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--shadow);
+  padding:20px;display:flex;flex-direction:column;align-items:center;overflow:auto}
+.face.back{transform:rotateY(180deg)}
+.face .big-sym{font-size:74px;font-weight:900;line-height:1.05;font-family:"Segoe UI","Noto Sans",sans-serif}
+.face .cn-big{font-size:19px;font-weight:900}
+.face .cn-big span{color:var(--muted);font-size:14px;font-weight:700}
+.mouth-big{width:182px;height:146px;flex:none}
+.voice-note{font-weight:900;font-size:14.5px;border-radius:999px;padding:6px 14px;margin-top:8px}
+.voice-note.on{background:#e4f9dc;color:#237a16}
+.voice-note.off{background:#e0f2ff;color:#0d6ea8}
+@media (prefers-color-scheme: dark){.voice-note.on{background:#234d1c;color:#b9f2a6}.voice-note.off{background:#173d57;color:#a5dcff}}
+.tip{font-size:16.5px;line-height:1.65;text-align:center;margin:8px 0}
+.tip b{color:var(--pink-d)}
+.examples{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.ex-btn{background:var(--bg);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;
+  padding:10px 16px;font-size:19px;font-weight:900;min-height:56px;transition:transform .1s}
+.ex-btn:active{transform:scale(.94)}
+.ex-btn small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.ex-btn.speaking{border-color:var(--yellow);background:var(--bg2);animation:wiggle .5s ease}
+@keyframes wiggle{25%{transform:rotate(-2deg) scale(1.05)}75%{transform:rotate(2deg) scale(1.05)}}
+.btn-row{display:flex;gap:11px;margin:14px 0}
+.btn-row .btn{flex:1;padding:12px 6px;font-size:16px;white-space:nowrap}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--line);transition:.3s}
+.dots i.on{background:var(--green);transform:scale(1.3)}
+.dots i.done{background:var(--yellow)}
+/* ---------- quiz ---------- */
+.q-head{display:flex;align-items:center;gap:12px;margin:16px 0 6px}
+.q-head .progress{flex:1}
+.q-head .x{font-size:24px;font-weight:900;color:var(--muted);width:44px;height:44px}
+.q-title{font-size:22px;font-weight:900;margin:14px 2px 4px;line-height:1.4}
+.q-sub{color:var(--muted);margin:0 2px 14px;font-size:14.5px}
+.listen-big{width:118px;height:118px;border-radius:50%;background:var(--blue);color:#fff;font-size:52px;
+  box-shadow:0 8px 0 var(--blue-d);display:flex;align-items:center;justify-content:center;margin:12px auto;
+  transition:transform .1s}
+.listen-big:active{transform:translateY(5px);box-shadow:0 3px 0 var(--blue-d)}
+.listen-big.ringing{animation:ring .6s ease}
+@keyframes ring{25%{transform:rotate(-7deg) scale(1.07)}75%{transform:rotate(7deg) scale(1.07)}}
+.q-show{text-align:center;padding:20px;margin:10px 0}
+.q-show .big-sym{font-size:76px;font-weight:900;line-height:1.1;font-family:"Segoe UI","Noto Sans",sans-serif}
+.q-show .word{font-size:40px;font-weight:900}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.opt{background:var(--card);border:2.5px solid var(--line);border-bottom-width:6px;border-radius:20px;
+  padding:16px 8px;font-size:30px;font-weight:900;min-height:82px;transition:transform .1s,background .2s;
+  font-family:"Segoe UI","Noto Sans",sans-serif}
+.opt small{display:block;font-size:13px;color:var(--muted);font-weight:700;font-family:inherit;margin-top:2px}
+.opt:active{transform:scale(.96)}
+.opt.right{background:#dcf7d2;border-color:var(--green);color:#1e6b12;animation:pop .5s ease}
+.opt.wrong{background:#ffe0e0;border-color:var(--red);color:#a11;animation:shake .45s ease}
+.opt.dim{opacity:.45}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.feedback{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:18px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:fbUp .35s cubic-bezier(.34,1.3,.5,1)}
+.feedback.show{display:block}
+@keyframes fbUp{from{transform:translateY(105%)}to{transform:none}}
+.feedback.good{background:#d9f7cd}.feedback.bad{background:#ffe3e3}
+@media (prefers-color-scheme: dark){.feedback.good{background:#1f4420}.feedback.bad{background:#4d2226}}
+.feedback .inner{max-width:728px;margin:0 auto}
+.feedback h3{margin:0 0 4px;font-size:21px}
+.feedback.good h3{color:#1e7a12}.feedback.bad h3{color:#c22}
+@media (prefers-color-scheme: dark){.feedback.good h3{color:#9be884}.feedback.bad h3{color:#ff9d9d}}
+.feedback p{margin:0 0 13px;font-size:15px;line-height:1.6}
+.float-xp{position:fixed;z-index:80;font-weight:900;font-size:26px;color:var(--yellow-d);pointer-events:none;
+  text-shadow:0 2px 0 #fff;animation:floatUp 1.15s ease forwards}
+@keyframes floatUp{to{transform:translateY(-92px) rotate(-6deg) scale(1.25);opacity:0}}
+.confetti{position:fixed;top:-14px;z-index:90;width:11px;height:16px;border-radius:3px;pointer-events:none;
+  animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
+/* ---------- menu cards / badges / review ---------- */
+.mode-card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:17px;margin:11px 0;
+  background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:24px;transition:transform .1s}
+.mode-card:active{transform:scale(.98)}
+.mode-card .ic{flex:0 0 62px;width:62px;height:62px;border-radius:20px;display:flex;align-items:center;
+  justify-content:center;font-size:32px;color:#fff}
+.mode-card b{font-size:18px;display:block}
+.mode-card span{color:var(--muted);font-size:13.5px;line-height:1.5;display:block;margin-top:2px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:11px}
+.badge{text-align:center;padding:15px 6px;border-radius:20px;background:var(--card);border:2px solid var(--line)}
+.badge .ic{font-size:38px}
+.badge b{display:block;font-size:13.5px;margin-top:4px}
+.badge span{font-size:11.5px;color:var(--muted)}
+.badge.locked{opacity:.42;filter:grayscale(1)}
+.chip-row{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.chip{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:999px;
+  padding:8px 15px;font-weight:900;font-size:17px;min-height:44px}
+.chip:active{transform:scale(.94)}
+.rate-row{display:flex;align-items:center;gap:12px;padding:15px 18px;margin:12px 0}
+.rate-row input[type=range]{flex:1;accent-color:var(--green);height:36px}
+/* ---------- bottom nav ---------- */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--nav);border-top:2px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.nav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav-btn{padding:8px 2px 7px;font-size:12.5px;font-weight:800;color:var(--muted);position:relative;min-height:60px}
+.nav-btn .ic{display:block;font-size:25px;line-height:1.25}
+.nav-btn.on{color:var(--green-d)}
+.nav-btn .bdg{position:absolute;top:4px;right:calc(50% - 30px);background:var(--red);color:#fff;font-size:11px;
+  font-weight:900;border-radius:999px;min-width:20px;height:20px;line-height:20px;padding:0 5px}
+/* ---------- modal sheet ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,40,60,.5);z-index:70;display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{background:var(--card);width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;
+  padding:22px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateY(40px);transition:transform .3s cubic-bezier(.34,1.3,.5,1)}
+.overlay.show .sheet{transform:none}
+.sheet .close{float:right;font-size:22px;color:var(--muted);width:44px;height:44px;font-weight:900}
+.detail-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.detail-top .big-sym{font-size:72px;font-weight:900;line-height:1;font-family:"Segoe UI","Noto Sans",sans-serif}
+.done-hero{text-align:center;padding:30px 18px;margin-top:18px}
+.done-hero .mascot{width:150px;margin:0 auto;animation:bob 2s ease-in-out infinite}
+.big-stars{font-size:52px;letter-spacing:8px;margin:8px 0}
+.big-stars .off{opacity:.22;filter:grayscale(1)}
+.stat-row{display:flex;gap:11px;margin:16px 0}
+.stat{flex:1;text-align:center;padding:14px 4px}
+.stat b{font-size:26px;display:block}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:700}
+.footer-note{text-align:center;color:var(--muted);font-size:13px;margin:28px 0 6px;line-height:1.7}
+.footer-note button{color:var(--blue-d);font-weight:800;font-size:13px;min-height:36px;padding:4px 8px}
+.airflow{stroke-dasharray:5 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.vib{animation:vib .28s ease-in-out infinite alternate;transform-origin:center}
+@keyframes vib{from{transform:translateX(-1.4px)}to{transform:translateX(1.4px)}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <div class="brand"><span id="brandMascot"></span>音标小站</div>
+  <div class="pill" id="pillXp" title="经验值">⭐ <span id="xpNum">0</span></div>
+  <div class="pill" id="pillHeart" title="爱心">❤️ <span id="heartNum">5</span></div>
+  <div class="pill" id="pillFire" title="连对">🔥 <span id="fireNum">0</span></div>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<nav><div class="nav-in" id="nav">
+  <button class="nav-btn" data-view="map"><span class="ic">🗺️</span>闯关地图</button>
+  <button class="nav-btn" data-view="table"><span class="ic">📚</span>音标总表</button>
+  <button class="nav-btn" data-view="practice"><span class="ic">🎮</span>玩游戏</button>
+  <button class="nav-btn" data-view="review"><span class="ic">🔁</span>复习<span class="bdg" id="dueBadge" style="display:none">0</span></button>
+</div></nav>
+
+<div class="feedback" id="feedback"><div class="inner">
+  <h3 id="fbTitle"></h3><p id="fbText"></p>
+  <button class="btn big" id="fbBtn">继续 ➜</button>
+</div></div>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+
+<script>
+"use strict";
+/* ================================================================
+   48 个国际音标数据
+   [音标, 分类, 中文近似读法, 发音小窍门(孩子版), 例词"word:中文,...",
+    口型参数[舌头前后0后~1前, 舌头高低0低~1高, 嘴唇形状, 嘴巴张开0~1, 声带1震/0不震, 鼻子出气0/1, 舌尖0无/1顶上牙后/2夹牙间/3卷起]]
+   分类: long长元音 short短元音 dip双元音 vl清辅音 vd浊辅音
+================================================================ */
+var P = [
+/* ---- 单元音 · 长元音 5 ---- */
+["iː","long","衣——","嘴角向两边咧开笑，声音<b>拉长</b>，像小火车呜——","sheep:绵羊,bee:蜜蜂,tree:大树",[.92,.92,"spread",.25,1,0,0]],
+["ɑː","long","啊——","嘴巴<b>张得大大的</b>，舌头放低，啊——拉长","car:小汽车,star:星星,father:爸爸",[.18,.12,"open",1,1,0,0]],
+["ɔː","long","哦——","嘴唇<b>撅成圆圈</b>，像吹泡泡，哦——拉长","ball:球,door:门,horse:马",[.25,.45,"round",.55,1,0,0]],
+["uː","long","乌——","嘴唇撅成<b>小小圆圈</b>向前伸，乌——拉长","moon:月亮,zoo:动物园,blue:蓝色",[.15,.9,"smallround",.3,1,0,0]],
+["ɜː","long","额——","嘴巴半开，舌头在<b>中间不动</b>，额——拉长","bird:小鸟,girl:女孩,shirt:衬衫",[.5,.5,"neutral",.45,1,0,0]],
+/* ---- 单元音 · 短元音 7 ---- */
+["ɪ","short","衣(短)","嘴角轻轻咧，<b>短短地</b>读一下就收住，别拉长","pig:小猪,fish:鱼,sit:坐下",[.85,.8,"spread",.35,1,0,0]],
+["e","short","哎(短)","嘴巴半开，短短地哎一下，像小鸭子叫","egg:鸡蛋,bed:床,red:红色",[.8,.5,"neutral",.55,1,0,0]],
+["æ","short","哎——张大","嘴巴<b>张大</b>，嘴角咧开，哎——比 e 更大声","cat:猫,apple:苹果,bag:书包",[.82,.15,"open",.95,1,0,0]],
+["ʌ","short","啊(短)","嘴巴半开，<b>短短地</b>啊一下，像惊讶地咦","sun:太阳,bus:公交车,cup:杯子",[.45,.3,"neutral",.6,1,0,0]],
+["ɒ","short","哦(短)","嘴巴张开成<b>圆圆的</b>，短短地哦一下","dog:小狗,box:盒子,hot:热的",[.2,.2,"round",.85,1,0,0]],
+["ʊ","short","乌(短)","嘴唇轻轻撅圆，<b>短短地</b>乌一下，别拉长","book:书,good:好的,foot:脚",[.25,.78,"smallround",.4,1,0,0]],
+["ə","short","额(轻轻的)","最<b>懒</b>的音！嘴巴放松，轻轻额一下就好","teacher:老师,panda:熊猫,banana:香蕉",[.5,.45,"neutral",.35,1,0,0]],
+/* ---- 双元音 8 ---- */
+["eɪ","dip","哎→衣","先哎、再滑到衣，嘴角慢慢咧开笑","cake:蛋糕,rain:下雨,day:白天",[.85,.65,"spread",.5,1,0,0]],
+["aɪ","dip","啊→衣","先张大嘴啊、再滑到衣，嘴巴慢慢变小","bike:自行车,eye:眼睛,fly:飞",[.7,.4,"open",.85,1,0,0]],
+["ɔɪ","dip","哦→衣","先撅圆嘴哦、再滑到衣咧开嘴","boy:男孩,toy:玩具,coin:硬币",[.45,.6,"round",.55,1,0,0]],
+["əʊ","dip","额→乌","先轻轻额、再把嘴唇撅成小圆圈乌","goat:山羊,nose:鼻子,snow:雪",[.35,.6,"smallround",.5,1,0,0]],
+["aʊ","dip","啊→乌","先张大嘴啊、再撅成小圆圈乌","cow:奶牛,house:房子,mouth:嘴巴",[.4,.4,"round",.9,1,0,0]],
+["ɪə","dip","衣→额","先衣、再轻轻滑到额，声音变小","ear:耳朵,deer:小鹿,here:这里",[.8,.7,"neutral",.4,1,0,0]],
+["eə","dip","哎→额","先哎、再轻轻滑到额，嘴巴慢慢放松","bear:熊,chair:椅子,hair:头发",[.75,.45,"neutral",.55,1,0,0]],
+["ʊə","dip","乌→额","先撅小圆乌、再轻轻滑到额","sure:当然,tour:旅行,pure:纯净的",[.4,.65,"smallround",.45,1,0,0]],
+/* ---- 辅音 · 清浊成对 20 ---- */
+["p","vl","泼","双唇<b>闭紧</b>，噗地喷一口气。摸喉咙：<b>不震动</b>","pig:小猪,pen:钢笔,apple:苹果",[.5,.4,"closed",.1,0,0,0]],
+["b","vd","拨","双唇闭紧再打开，和 p 一样，但喉咙<b>嗡嗡震动</b>","bear:熊,ball:球,book:书",[.5,.4,"closed",.1,1,0,0]],
+["t","vl","特","<b>舌尖顶住上牙后面</b>，特地喷气。喉咙不震动","tiger:老虎,cat:猫,ten:十",[.9,.85,"neutral",.35,0,0,1]],
+["d","vd","德","舌尖顶上牙后面，和 t 一样，但喉咙<b>震动</b>","dog:小狗,duck:鸭子,red:红色",[.9,.85,"neutral",.35,1,0,1]],
+["k","vl","科","<b>舌头后面</b>顶住上面，科地喷气。喉咙不震动","kite:风筝,cake:蛋糕,cat:猫",[.12,.9,"open",.5,0,0,0]],
+["g","vd","哥","舌头后面顶住上面，和 k 一样，但喉咙<b>震动</b>","goat:山羊,egg:鸡蛋,dog:小狗",[.12,.9,"open",.5,1,0,0]],
+["f","vl","夫","<b>上牙轻咬下嘴唇</b>，呼呼吹气。喉咙不震动","fish:鱼,foot:脚,leaf:叶子",[.6,.5,"teethlip",.2,0,0,0]],
+["v","vd","夫(震)","上牙轻咬下嘴唇，和 f 一样，但喉咙<b>震动</b>","van:面包车,five:五,love:爱",[.6,.5,"teethlip",.2,1,0,0]],
+["s","vl","丝","舌尖靠近上牙，<b>嘶嘶</b>地出气，像小蛇。喉咙不震动","sun:太阳,bus:公交车,snake:蛇",[.92,.8,"spread",.15,0,0,1]],
+["z","vd","滋","和 s 一样嘶嘶出气，但喉咙<b>嗡嗡震动</b>，像小蜜蜂","zoo:动物园,nose:鼻子,zebra:斑马",[.92,.8,"spread",.15,1,0,1]],
+["ʃ","vl","诗","嘴唇<b>撅圆</b>向前伸，嘘——像让大家安静。喉咙不震动","sheep:绵羊,fish:鱼,shoe:鞋子",[.7,.7,"pucker",.3,0,0,0]],
+["ʒ","vd","日(震)","嘴唇撅圆嘘——，和 ʃ 一样，但喉咙<b>震动</b>","television:电视,treasure:宝藏,usual:通常的",[.7,.7,"pucker",.3,1,0,0]],
+["tʃ","vl","吃","舌头先顶住再弹开，吃——。喉咙不震动","chair:椅子,cheese:奶酪,watch:手表",[.75,.8,"pucker",.35,0,0,1]],
+["dʒ","vd","知","和 tʃ 一样弹开，但喉咙<b>震动</b>，知——","juice:果汁,jump:跳,orange:橙子",[.75,.8,"pucker",.35,1,0,1]],
+["θ","vl","思(咬舌)","<b>舌尖夹在牙齿中间</b>轻轻吹气。喉咙不震动","three:三,mouth:嘴巴,teeth:牙齿",[.98,.6,"teeth",.3,0,0,2]],
+["ð","vd","兹(咬舌震)","舌尖夹在牙齿中间，和 θ 一样，但喉咙<b>震动</b>","mother:妈妈,father:爸爸,this:这个",[.98,.6,"teeth",.3,1,0,2]],
+["tr","vl","戳","舌头卷起来，戳——地喷气。喉咙不震动","tree:大树,train:火车,truck:卡车",[.65,.85,"pucker",.4,0,0,3]],
+["dr","vd","桌(震)","舌头卷起来，和 tr 一样，但喉咙<b>震动</b>","dream:梦想,dress:裙子,dragon:龙",[.65,.85,"pucker",.4,1,0,3]],
+["ts","vl","次","舌尖顶上牙后面，次——地出气。喉咙不震动","cats:猫咪们,hats:帽子,boots:靴子",[.92,.82,"spread",.2,0,0,1]],
+["dz","vd","资","和 ts 一样，但喉咙<b>震动</b>，资——","dogs:狗狗们,birds:小鸟们,hands:双手",[.92,.82,"spread",.2,1,0,1]],
+/* ---- 辅音 · 鼻音和其他 8 ---- */
+["m","vd","摸","双唇<b>闭紧</b>，声音从<b>鼻子</b>哼出来，摸——","mother:妈妈,moon:月亮,swim:游泳",[.5,.4,"closed",.05,1,1,0]],
+["n","vd","呢","<b>舌尖顶上牙后面</b>，声音从鼻子哼出来，呢——","nose:鼻子,sun:太阳,pen:钢笔",[.92,.88,"neutral",.25,1,1,1]],
+["ŋ","vd","嗯(鼻音)","<b>舌头后面</b>顶住上面，鼻子哼嗯——，嘴巴张开","sing:唱歌,king:国王,long:长的",[.12,.92,"open",.5,1,1,0]],
+["h","vl","喝","嘴巴张开，<b>哈一口气</b>，像冬天哈手。喉咙不震动","horse:马,house:房子,happy:开心的",[.5,.3,"open",.7,0,0,0]],
+["l","vd","勒","<b>舌尖顶上牙后面</b>不动，声音从舌头两边出来","lion:狮子,ball:球,leg:腿",[.92,.88,"neutral",.4,1,0,1]],
+["r","vd","若","舌头<b>卷起来</b>，不要碰到上面，若——","rabbit:兔子,red:红色,rain:下雨",[.6,.8,"pucker",.4,1,0,3]],
+["w","vd","乌","嘴唇撅成<b>小圆圈</b>，快速滑开，乌——","water:水,we:我们,swim:游泳",[.2,.85,"smallround",.3,1,0,0]],
+["j","vd","耶","嘴角咧开，舌头抬高，耶——快速滑开","yes:是的,yellow:黄色,you:你",[.9,.9,"spread",.3,1,0,0]]
+];
+var BY = {}; P.forEach(function(p){ BY[p[0]] = {sym:p[0],cat:p[1],cn:p[2],tip:p[3],
+  ex:p[4].split(",").map(function(s){var a=s.split(":");return{w:a[0],cn:a[1]};}), m:p[5]}; });
+
+var ALL = P.map(function(r){return BY[r[0]];});
+var SYMS = P.map(function(r){return r[0];});
+var PAIRS = [["p","b"],["t","d"],["k","g"],["f","v"],["s","z"],["ʃ","ʒ"],["tʃ","dʒ"],["θ","ð"],["tr","dr"],["ts","dz"]];
+var MATE = {}; PAIRS.forEach(function(pr){ MATE[pr[0]]=pr[1]; MATE[pr[1]]=pr[0]; });
+
+var CATS = [
+ {id:"long", title:"单元音 · 长元音", color:"#3fbf2f", desc:"只有一个音，慢慢地拉长读，像唱歌一样——呜～ 一共 5 个。"},
+ {id:"short",title:"单元音 · 短元音", color:"#2fb3ff", desc:"也只有一个音，但是短短的，快速读完就收住。一共 7 个。"},
+ {id:"dip",  title:"双元音",          color:"#9b6bff", desc:"两个音手拉手，从第一个滑到第二个，嘴巴会慢慢变样子。一共 8 个。"},
+ {id:"vl",   title:"辅音 · 清辅音",   color:"#ff8a3d", desc:"喉咙不震动，只有气跑出来。把小手放在喉咙上摸摸看，一点都不抖！"},
+ {id:"vd",   title:"辅音 · 浊辅音",   color:"#ff7bac", desc:"喉咙会震动。摸着喉咙读，能感觉到嗡嗡嗡地抖。清、浊常常成对出现哦。"}
+];
+var CAT = {}; CATS.forEach(function(c){CAT[c.id]=c;});
+
+var LEVELS = [
+ {id:0,icon:"🚂",color:"#3fbf2f",cd:"#2c9a1f",banner:"单元音 · 长元音",title:"长元音小火车",sub:"5 个音，慢慢拉长读",desc:"只有一个音，拉长了读，像小火车呜——",syms:["iː","ɑː","ɔː","uː","ɜː"]},
+ {id:1,icon:"🐰",color:"#2fb3ff",cd:"#1593dd",banner:"单元音 · 短元音",title:"短元音蹦蹦床",sub:"7 个音，短短快快读",desc:"只有一个音，短短的，蹦一下就收住。",syms:["ɪ","e","æ","ʌ","ɒ","ʊ","ə"]},
+ {id:2,icon:"🛝",color:"#9b6bff",cd:"#7c4de0",banner:"双元音",title:"双元音滑滑梯",sub:"从一个音滑到另一个音",desc:"两个音手拉手，滑——过去，嘴巴慢慢变样子。",syms:["eɪ","aɪ","ɔɪ","əʊ","aʊ"]},
+ {id:3,icon:"👂",color:"#b18cff",cd:"#8f63e8",banner:"双元音",title:"双元音小尾巴",sub:"尾巴轻轻的 3 个音",desc:"这 3 个音的尾巴都轻轻滑到「额」，耳朵组来啦。",syms:["ɪə","eə","ʊə"]},
+ {id:4,icon:"👄",color:"#ff8a3d",cd:"#e56f22",banner:"辅音 · 清辅音和浊辅音成对学",title:"清浊小伙伴 ①",sub:"p/b · t/d · k/g",desc:"清辅音喉咙不震动，浊辅音喉咙嗡嗡震。摸摸喉咙比一比！",syms:["p","b","t","d","k","g"]},
+ {id:5,icon:"🐝",color:"#ffb03d",cd:"#e8930c",banner:"辅音 · 清辅音和浊辅音成对学",title:"清浊小伙伴 ②",sub:"f/v · s/z",desc:"咬嘴唇的 f/v，和小蛇小蜜蜂 s/z。",syms:["f","v","s","z"]},
+ {id:6,icon:"🤫",color:"#ff7bac",cd:"#e7548c",banner:"辅音 · 清辅音和浊辅音成对学",title:"清浊小伙伴 ③",sub:"ʃ/ʒ · tʃ/dʒ",desc:"嘘——安静组，和吃东西的 tʃ/dʒ。",syms:["ʃ","ʒ","tʃ","dʒ"]},
+ {id:7,icon:"👅",color:"#ff6b9d",cd:"#e04a7d",banner:"辅音 · 清辅音和浊辅音成对学",title:"清浊小伙伴 ④",sub:"θ/ð · tr/dr · ts/dz",desc:"咬舌头组、卷舌头组、次资组，慢慢来不着急。",syms:["θ","ð","tr","dr","ts","dz"]},
+ {id:8,icon:"👃",color:"#2fd4c4",cd:"#14b3a3",banner:"辅音 · 鼻音和其他朋友",title:"鼻音小乐队",sub:"m · n · ŋ · h",desc:"m、n、ŋ 的声音从鼻子出来；h 是哈一口气。",syms:["m","n","ŋ","h"]},
+ {id:9,icon:"🛹",color:"#4dc96b",cd:"#2fa84e",banner:"辅音 · 鼻音和其他朋友",title:"舌头滑板队",sub:"l · r · w · j",desc:"最后一关！舌头和嘴唇一起滑起来。",syms:["l","r","w","j"]}
+];
+
+var EMOJI = {sheep:"🐑",bee:"🐝",tree:"🌳",car:"🚗",star:"⭐",father:"👨",ball:"⚽",door:"🚪",horse:"🐴",
+moon:"🌙",zoo:"🦁",blue:"💙",bird:"🐦",girl:"👧",shirt:"👕",pig:"🐷",fish:"🐠",sit:"🪑",egg:"🥚",bed:"🛏️",
+red:"🔴",cat:"🐱",apple:"🍎",bag:"🎒",sun:"☀️",bus:"🚌",cup:"☕",dog:"🐶",box:"📦",hot:"🥵",book:"📖",
+good:"👍",foot:"🦶",teacher:"👩‍🏫",panda:"🐼",banana:"🍌",cake:"🍰",rain:"🌧️",day:"☀️",bike:"🚲",eye:"👀",
+fly:"🪽",boy:"👦",toy:"🧸",coin:"🪙",goat:"🐐",nose:"👃",snow:"❄️",cow:"🐮",house:"🏠",mouth:"👄",ear:"👂",
+deer:"🦌",here:"📍",bear:"🐻",chair:"🪑",hair:"💇",sure:"✅",tour:"🚌",pure:"💧",pen:"🖊️",tiger:"🐯",
+ten:"🔟",duck:"🦆",kite:"🪁",leaf:"🍃",van:"🚐",five:"5️⃣",love:"❤️",snake:"🐍",zebra:"🦓",shoe:"👟",
+television:"📺",treasure:"💎",usual:"🙂",cheese:"🧀",watch:"⌚",juice:"🧃",jump:"🤸",orange:"🍊",three:"3️⃣",
+teeth:"🦷",mother:"👩",this:"👉",train:"🚂",truck:"🚚",dream:"💭",dress:"👗",dragon:"🐲",cats:"🐱",hats:"🎩",
+boots:"👢",dogs:"🐶",birds:"🐦",hands:"🙌",swim:"🏊",sing:"🎤",king:"👑",long:"📏",happy:"😊",lion:"🦁",
+leg:"🦵",rabbit:"🐰",water:"💧",we:"👫",yes:"✅",yellow:"💛",you:"🫵"};
+
+var PRAISE = ["太棒啦！🎉","你真聪明！⭐","就是这样，读得真好！","哇，你学会啦！🌈","小猫头鹰为你鼓掌！👏","继续加油，你超厉害！💪"];
+var ENCOURAGE = ["没关系，慢慢来，再听一次～","差一点点！小猫头鹰陪你再试一次 🦉","别灰心，错了记得更牢哦！","深呼吸，跟着口型图再读一遍～"];
+
+/* ---------------- state (localStorage) ---------------- */
+var KEY = "yinbiao-xiaozhan-v1";
+var S = load();
+function load(){
+  var d = {xp:0,hearts:5,combo:0,bestCombo:0,completed:{},learned:{},wrong:[],unlockAll:false,
+           rate:0.75,totalQ:0,totalRight:0,reviewsDone:0,lastDay:"",dayStreak:0,xpToday:0,xpDay:""};
+  try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw);
+    for(var k in d) if(o[k]!==undefined) d[k]=o[k]; } }catch(e){}
+  var today = new Date().toDateString();
+  if(S_dayCheck(d,today)){}
+  return d;
+}
+function S_dayCheck(d,today){
+  if(d.xpDay!==today){ d.xpToday=0; d.xpDay=today; }
+  if(d.lastDay!==today){
+    var y = new Date(Date.now()-864e5).toDateString();
+    d.dayStreak = (d.lastDay===y) ? d.dayStreak+1 : 1;
+    d.lastDay = today;
+  }
+  return true;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} refreshHeader(); }
+var INTERVALS = [1,3,7,14,30]; /* 遗忘曲线: 1天→3天→7天→14天→30天 */
+function markLearned(sym){
+  if(!S.learned[sym]){ S.learned[sym]={stage:0,next:Date.now()+864e5,right:0,wrong:0}; }
+}
+function recordAnswer(sym, ok){
+  markLearned(sym);
+  var L = S.learned[sym];
+  S.totalQ++;
+  if(ok){
+    S.totalRight++; L.right++;
+    L.stage = Math.min(L.stage+1, INTERVALS.length-1);
+    L.next = Date.now() + INTERVALS[L.stage]*864e5;
+    var i = S.wrong.indexOf(sym); if(i>=0) S.wrong.splice(i,1);
+  }else{
+    L.wrong++; L.stage = 0; L.next = Date.now()+864e5;
+    if(S.wrong.indexOf(sym)<0) S.wrong.push(sym);
+  }
+  save();
+}
+function dueList(){
+  var now = Date.now(), out=[];
+  for(var sym in S.learned) if(S.learned[sym].next<=now) out.push(sym);
+  return out;
+}
+function learnedCount(){ return Object.keys(S.learned).length; }
+function starsTotal(){ var n=0; for(var k in S.completed) n+=S.completed[k]; return n; }
+function levelUnlocked(i){ return S.unlockAll || i===0 || !!S.completed[i-1]; }
+
+/* ---------------- speech ---------------- */
+var voice = null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  var vs = speechSynthesis.getVoices();
+  voice = vs.filter(function(v){return /^en[-_]GB/i.test(v.lang);})[0]
+       || vs.filter(function(v){return /^en/i.test(v.lang);})[0] || null;
+}
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(word, slow){
+  if(!("speechSynthesis" in window)){ toast("这个浏览器读不出声音，换微信或浏览器打开试试～"); return; }
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(word);
+  u.lang = "en-GB"; if(voice) u.voice = voice;
+  u.rate = slow ? Math.max(.4, S.rate*.62) : S.rate;
+  u.pitch = 1.05;
+  speechSynthesis.speak(u);
+}
+function speakTwice(word){ /* 慢读 + 正常读 */
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  [Math.max(.4,S.rate*.62), S.rate].forEach(function(r){
+    var u = new SpeechSynthesisUtterance(word);
+    u.lang="en-GB"; if(voice) u.voice=voice; u.rate=r; u.pitch=1.05;
+    speechSynthesis.speak(u);
+  });
+}
+/* ---------------- cute sounds (WebAudio) ---------------- */
+var AC = null;
+function tone(freq, t, dur, type){
+  try{
+    if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(.16, AC.currentTime+t);
+    g.gain.exponentialRampToValueAtTime(.001, AC.currentTime+t+dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(AC.currentTime+t); o.stop(AC.currentTime+t+dur);
+  }catch(e){}
+}
+function sndGood(){ tone(659,0,.16); tone(880,.12,.22); }
+function sndBad(){ tone(220,0,.22,"triangle"); tone(185,.14,.28,"triangle"); }
+function sndWin(){ [523,659,784,1047].forEach(function(f,i){tone(f,i*.13,.3);}); }
+function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+
+/* ---------------- mascot + mouth SVG ---------------- */
+function mascotSVG(size, mood){
+  var eye = mood==="cheer"
+    ? '<path d="M38 46 q6-7 12 0" stroke="#3a2b20" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M70 46 q6-7 12 0" stroke="#3a2b20" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="44" cy="46" r="6.5" fill="#3a2b20"/><circle cx="76" cy="46" r="6.5" fill="#3a2b20"/><circle cx="46.5" cy="43.5" r="2.2" fill="#fff"/><circle cx="78.5" cy="43.5" r="2.2" fill="#fff"/>';
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" aria-hidden="true">'
+   +'<ellipse cx="60" cy="66" rx="42" ry="46" fill="#7ed957"/>'
+   +'<path d="M28 34 q-8-16 6-20 q4 10 10 14z" fill="#57b93a"/><path d="M92 34 q8-16-6-20 q-4 10-10 14z" fill="#57b93a"/>'
+   +'<ellipse cx="60" cy="84" rx="25" ry="26" fill="#eafbd9"/>'
+   +'<circle cx="44" cy="46" r="14" fill="#fff"/><circle cx="76" cy="46" r="14" fill="#fff"/>'+eye
+   +'<path d="M52 58 q8 7 16 0 q-3 9-8 9 q-5 0-8-9z" fill="#ffb03d"/>'
+   +'<circle cx="32" cy="62" r="6" fill="#ffb3cd" opacity=".85"/><circle cx="88" cy="62" r="6" fill="#ffb3cd" opacity=".85"/>'
+   +'<ellipse cx="18" cy="76" rx="9" ry="16" fill="#57b93a" transform="rotate(24 18 76)"/>'
+   +'<ellipse cx="102" cy="76" rx="9" ry="16" fill="#57b93a" transform="rotate(-24 102 76)"/>'
+   +'<path d="M46 112 h12 M62 112 h12" stroke="#ffb03d" stroke-width="5" stroke-linecap="round"/></svg>';
+}
+/* 口腔侧面小图: 脸朝左, 舌头位置/嘴唇/气流/声带随音标变化 */
+function mouthSVG(p, cls){
+  var m=p.m, tx=m[0], ty=m[1], lip=m[2], jaw=m[3], voiceOn=m[4], nose=m[5], tip=m[6];
+  var tongueCx = 92 - tx*26;            /* 前=靠嘴唇(左) 后=靠喉咙(右) */
+  var tongueCy = 80 - ty*17;            /* 高/低 */
+  var mouthY = 62 + jaw*7;
+  var cid = p.sym.split("").map(function(c){return c.charCodeAt(0);}).join("-")+"-"+Math.floor(Math.random()*1e6);
+  var lips = "";
+  if(lip==="spread") lips='<path d="M32 '+(mouthY-4)+' q8 4 15 1 M32 '+(mouthY+5)+' q8-2 15-1" stroke="#e7548c" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  else if(lip==="open") lips='<ellipse cx="39" cy="'+mouthY+'" rx="7" ry="'+(7+jaw*8)+'" fill="#8c3b46"/><ellipse cx="39" cy="'+mouthY+'" rx="7" ry="'+(7+jaw*8)+'" fill="none" stroke="#e7548c" stroke-width="4.5"/>';
+  else if(lip==="round") lips='<circle cx="36" cy="'+mouthY+'" r="9" fill="#8c3b46"/><circle cx="36" cy="'+mouthY+'" r="9" fill="none" stroke="#e7548c" stroke-width="6"/>';
+  else if(lip==="smallround") lips='<circle cx="37" cy="'+mouthY+'" r="7" fill="#8c3b46"/><circle cx="37" cy="'+mouthY+'" r="7" fill="none" stroke="#e7548c" stroke-width="5.5"/>';
+  else if(lip==="pucker") lips='<ellipse cx="36" cy="'+mouthY+'" rx="7.5" ry="10" fill="#8c3b46"/><ellipse cx="36" cy="'+mouthY+'" rx="7.5" ry="10" fill="none" stroke="#e7548c" stroke-width="5.5"/>';
+  else if(lip==="closed") lips='<path d="M24 '+mouthY+' q11 6 22 0" stroke="#e7548c" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  else if(lip==="teethlip") lips='<rect x="30" y="'+(mouthY-11)+'" width="13" height="11" rx="3" fill="#fff" stroke="#d9c8c8"/><ellipse cx="35" cy="'+(mouthY+4)+'" rx="9" ry="5.5" fill="#ff9dbd"/>';
+  else if(lip==="teeth") lips='<rect x="29" y="'+(mouthY-12)+'" width="13" height="10" rx="3" fill="#fff" stroke="#d9c8c8"/><rect x="29" y="'+(mouthY+3)+'" width="13" height="9" rx="3" fill="#fff" stroke="#d9c8c8"/>';
+  else lips='<ellipse cx="38" cy="'+mouthY+'" rx="6" ry="'+(5+jaw*5)+'" fill="#8c3b46"/><ellipse cx="38" cy="'+mouthY+'" rx="6" ry="'+(5+jaw*5)+'" fill="none" stroke="#e7548c" stroke-width="4.5"/>';
+  var tongueTip = "";
+  if(tip===1) tongueTip='<circle cx="47" cy="57" r="7" fill="#ff8fab"/>';
+  else if(tip===2) tongueTip='<ellipse cx="31" cy="'+mouthY+'" rx="11" ry="5" fill="#ff8fab"/>';
+  else if(tip===3) tongueTip='<path d="M52 74 q-4-16 8-19 q9-2 8 7 q-1 8-9 9" fill="#ff8fab"/>';
+  var air = nose
+    ? '<path class="airflow" d="M52 52 q-16-14-24-24" stroke="#ff7bac" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="26" cy="25" r="4" fill="#ff7bac"/>'
+    : '<path class="airflow" d="M22 '+(mouthY-6)+' q-12-2-18-8 M20 '+mouthY+' q-13 0-19 0 M22 '+(mouthY+6)+' q-12 3-17 9" stroke="#2fb3ff" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+  var cords = '<circle cx="112" cy="90" r="13" fill="#fff" stroke="#ffd3a3" stroke-width="2.5"/>'
+    + (voiceOn
+      ? '<g class="vib"><path d="M103 90 q3-5 6 0 q3 5 6 0 q3-5 4 0" stroke="#ff8a3d" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
+      : '<path d="M104 90 h16" stroke="#9db8cc" stroke-width="3.2" stroke-linecap="round"/>');
+  return '<svg class="'+(cls||"")+'" viewBox="0 0 140 112" role="img" aria-label="'+p.sym+' 的嘴巴小图">'
+   +'<defs><clipPath id="cav'+cid+'"><path d="M40 54 Q72 44 100 54 L100 84 Q70 94 42 '+(76+jaw*8)+' Z"/></clipPath></defs>'
+   +'<ellipse cx="84" cy="54" rx="50" ry="50" fill="#ffe3c2"/>'
+   +'<path d="M40 30 q14-26 46-26 q40 0 47 34 q-22-16-47-16 q-28 0-46 8z" fill="#8a5a3b"/>'
+   +'<circle cx="122" cy="58" r="9" fill="#ffd3a3"/><circle cx="122" cy="58" r="4.5" fill="#f4b183"/>'
+   +'<circle cx="66" cy="42" r="4.6" fill="#3a2b20"/><circle cx="67.6" cy="40.4" r="1.6" fill="#fff"/>'
+   +'<path d="M58 34 q7-4 14-1" stroke="#8a5a3b" stroke-width="3" fill="none" stroke-linecap="round"/>'
+   +'<ellipse cx="58" cy="56" rx="8" ry="5.5" fill="#ffb3cd" opacity=".8"/>'
+   +'<path d="M38 48 q-9 4-7 10 q2 5 9 4" fill="#ffd3a3"/>'           /* 鼻子 */
+   +'<path d="M40 54 Q72 44 100 54 L100 84 Q70 94 42 '+(76+jaw*8)+' Z" fill="#a34a52"/>' /* 口腔 */
+   +'<rect x="42" y="52" width="15" height="11" rx="3.5" fill="#fff"/>'  /* 上牙 */
+   +'<g clip-path="url(#cav'+cid+')"><ellipse cx="'+tongueCx+'" cy="'+tongueCy+'" rx="19" ry="9.5" fill="#ff8fab" transform="rotate('+((ty-.5)*-14)+' '+tongueCx+' '+tongueCy+')"/>'
+   + '</g>' + tongueTip + lips + air
+   + cords
+   +'</svg>';
+}
+function voiceNote(p){
+  if(p.cat==="vl") return '<div class="voice-note off">🌬️ 喉咙不震动 · 摸摸喉咙，一点都不抖</div>';
+  if(p.cat==="vd") return '<div class="voice-note on">📳 喉咙嗡嗡震动 · 摸摸喉咙感受一下</div>';
+  return '<div class="voice-note on">🎵 声音从喉咙出来，喉咙轻轻震动</div>';
+}
+function exButtons(p){
+  return '<div class="examples">'+p.ex.map(function(e){
+    return '<button class="ex-btn" data-speak="'+e.w+'">'+(EMOJI[e.w]||"🔊")+' '+e.w+'<small>'+e.cn+' · 点我读</small></button>';
+  }).join("")+'</div>';
+}
+
+/* ---------------- header / nav ---------------- */
+var view = "map";
+function refreshHeader(){
+  document.getElementById("xpNum").textContent = S.xp;
+  document.getElementById("heartNum").textContent = S.hearts;
+  document.getElementById("fireNum").textContent = S.combo;
+  var due = dueList().length + S.wrong.length;
+  var b = document.getElementById("dueBadge");
+  b.style.display = due? "block":"none"; b.textContent = due;
+  document.querySelectorAll(".nav-btn").forEach(function(n){
+    n.classList.toggle("on", n.dataset.view===view);
+  });
+}
+function popPill(id){ var el=document.getElementById(id); el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+function addXP(n, x, y){
+  S.xp+=n; S.xpToday+=n; save(); popPill("pillXp");
+  if(x!==undefined){
+    var f=document.createElement("div"); f.className="float-xp"; f.textContent="+"+n+" ⭐";
+    f.style.left=(x-30)+"px"; f.style.top=(y-10)+"px"; document.body.appendChild(f);
+    setTimeout(function(){f.remove();},1200);
+  }
+}
+function confetti(){
+  var colors=["#3fbf2f","#ffc61a","#ff7bac","#2fb3ff","#9b6bff","#ff8a3d"];
+  for(var i=0;i<46;i++){
+    var c=document.createElement("div"); c.className="confetti";
+    c.style.left=(Math.random()*100)+"vw";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(1.5+Math.random()*1.4)+"s";
+    c.style.animationDelay=(Math.random()*.5)+"s";
+    document.body.appendChild(c);
+    (function(el){setTimeout(function(){el.remove();},3600);})(c);
+  }
+}
+function toast(msg){
+  var f=document.createElement("div"); f.className="float-xp"; f.textContent=msg;
+  f.style.cssText="left:50%;top:76px;transform:translateX(-50%);font-size:16px;background:var(--card);"+
+    "color:var(--ink);padding:10px 18px;border-radius:999px;border:2px solid var(--line);text-shadow:none;animation:none";
+  document.body.appendChild(f); setTimeout(function(){f.remove();},2400);
+}
+document.getElementById("brandMascot").innerHTML = mascotSVG(34);
+document.querySelectorAll(".nav-btn").forEach(function(n){
+  n.addEventListener("click", function(){ hideFeedback(); go(n.dataset.view); });
+});
+function go(v){ view=v; refreshHeader(); window.scrollTo(0,0);
+  if(v==="map") renderMap(); else if(v==="table") renderTable();
+  else if(v==="practice") renderPractice(); else if(v==="review") renderReview();
+}
+var app = document.getElementById("app");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* ================================================================
+   闯关地图
+================================================================ */
+function renderMap(){
+  var greet = learnedCount()===0
+    ? {t:"你好呀！我是小猫头鹰咕咕 🦉",p:"我陪你学 48 个音标。学会音标，看到生词也能自己读出来啦！点下面的第 1 关开始吧～"}
+    : {t:PRAISE[Math.floor(Math.random()*PRAISE.length)],p:"你已经认识 "+learnedCount()+" / 48 个音标啦，拿到 "+starsTotal()+" 颗星星 ⭐ 连续打卡 "+S.dayStreak+" 天，继续闯关吧！"};
+  var due = dueList(), html = "";
+  html += '<section class="card hero"><div class="mascot">'+mascotSVG(108)+'</div>'
+        + '<div class="bubble"><b>'+greet.t+'</b><p>'+greet.p+'</p></div></section>';
+  var pct = Math.min(100, Math.round(S.xpToday/30*100));
+  html += '<section class="card goalrow"><b>🎯 今日目标</b><div class="progress"><i style="width:'+pct+'%"></i></div>'
+        + '<b>'+S.xpToday+' / 30 ⭐</b></section>';
+  if(due.length || S.wrong.length){
+    html += '<button class="mode-card" id="dueBanner"><span class="ic" style="background:var(--orange)">🔁</span>'
+      + '<span><b>有 '+(due.length+S.wrong.length)+' 个音标等你复习！</b>'
+      + '<span>到时间复习啦，复习一遍记得更牢。错过的音标也在等你哦。</span></span><b style="font-size:24px">›</b></button>';
+  }
+  var lastBanner = "";
+  LEVELS.forEach(function(L,i){
+    if(L.banner!==lastBanner){
+      lastBanner = L.banner;
+      html += '<div class="banner" style="background:'+L.color+'"><h3>'+L.banner+'</h3><p>'+L.desc+'</p></div><div class="path">';
+    }
+    var unlocked = levelUnlocked(i), done = S.completed[i]||0;
+    var isCurrent = unlocked && !done && (i===0 || S.completed[i-1] || S.unlockAll) &&
+      LEVELS.slice(0,i).every(function(_,j){return S.completed[j]||S.unlockAll;});
+    var off = i%3===1 ? "off-l" : (i%3===2 ? "off-r" : "");
+    html += '<div class="node-row"><div class="'+off+'">'
+      + '<button class="node'+(unlocked?"":" locked")+'" data-level="'+i+'" aria-label="第'+(i+1)+'关 '+L.title+'"'
+      + (unlocked? ' style="background:'+L.color+';box-shadow:0 7px 0 '+L.cd+'"' : "")+'>'
+      + (done? '<span class="stars">'+"⭐".repeat(done)+'</span>' : "")
+      + (isCurrent? '<span class="start-tag">开始 ▶</span>' : "")
+      + (unlocked? L.icon : "🔒") + '<small>第 '+(i+1)+' 关</small></button>'
+      + '<div class="node-label">'+L.title+'<span>'+L.sub+' · /'+L.syms.join("/ /")+'/</span></div>'
+      + '</div></div>';
+    if(i===LEVELS.length-1 || LEVELS[i+1].banner!==L.banner) html += '</div>';
+  });
+  html += badgesHTML();
+  html += rateHTML();
+  html += '<p class="footer-note">小手放在喉咙上：清辅音不震动，浊辅音嗡嗡震 📳<br>'
+        + '<button id="unlockBtn">'+(S.unlockAll?"🔓 已解锁全部关卡（点我恢复闯关）":"👨‍👩‍👧 家长：解锁全部关卡")+'</button>'
+        + '<button id="resetBtn">重新开始（清空进度）</button></p>';
+  app.innerHTML = html;
+  var db=document.getElementById("dueBanner"); if(db) db.onclick=function(){go("review");};
+  app.querySelectorAll("[data-level]").forEach(function(b){
+    b.onclick=function(){
+      var i=+b.dataset.level;
+      if(!levelUnlocked(i)){ toast("🔒 先完成上一关，就能解锁这一关啦！"); buzz(60); return; }
+      startLesson(i);
+    };
+  });
+  document.getElementById("unlockBtn").onclick=function(){ S.unlockAll=!S.unlockAll; save(); renderMap(); };
+  document.getElementById("resetBtn").onclick=function(){ confirmSheet("真的要重新开始吗？","星星、经验值和学习记录都会清空哦。",function(){
+    localStorage.removeItem(KEY); S=load(); save(); go("map"); }); };
+  bindRate();
+}
+function badgesHTML(){
+  var B=[
+    ["🌱","第一步","完成第 1 关", !!S.completed[0]],
+    ["⭐","星星收集家","拿到 10 颗星", starsTotal()>=10],
+    ["🔥","连对小火苗","连对 5 题", S.bestCombo>=5],
+    ["🦉","音标小达人","完成全部 10 关", Object.keys(S.completed).length>=10],
+    ["🔁","复习小能手","完成 1 次复习", S.reviewsDone>=1],
+    ["🏆","经验大王","攒到 300 ⭐", S.xp>=300]
+  ];
+  return '<h2 class="sec">🏅 我的徽章</h2><p class="sub">完成任务就能点亮徽章，灰色的是还没拿到的。</p>'
+    + '<div class="badges">'+B.map(function(b){
+        return '<div class="badge'+(b[3]?"":" locked")+'"><div class="ic">'+b[0]+'</div><b>'+b[1]+'</b><span>'+b[2]+'</span></div>';
+      }).join("")+'</div>';
+}
+function rateHTML(){
+  return '<h2 class="sec">🔊 朗读速度</h2><p class="sub">拖一拖，选你听得最清楚的速度。点音标卡就会读例词哦。</p>'
+    + '<div class="card rate-row"><span style="font-size:26px">🐢</span>'
+    + '<input type="range" id="rateRange" min="0.45" max="1.05" step="0.05" value="'+S.rate+'" aria-label="朗读速度">'
+    + '<span style="font-size:26px">🐰</span>'
+    + '<button class="btn blue" id="rateTest" style="padding:10px 16px">试听</button></div>';
+}
+function bindRate(){
+  var r=document.getElementById("rateRange"); if(!r) return;
+  r.oninput=function(){ S.rate=+r.value; save(); };
+  document.getElementById("rateTest").onclick=function(){ speak("apple"); };
+}
+
+/* ================================================================
+   音标总表（按分类）+ 详情
+================================================================ */
+function pcardHTML(p){
+  var L=S.learned[p.sym];
+  var master = L ? (L.stage>=3?"⭐":(L.right>0?"🌟":"🌱")) : "";
+  return '<button class="pcard" data-sym="'+p.sym+'" aria-label="音标 '+p.sym+'">'
+    + (master?'<span class="master">'+master+'</span>':"")
+    + '<div class="sym" style="color:'+CAT[p.cat].color+'">'+p.sym+'</div>'
+    + mouthSVG(p,"mouth-mini")
+    + '<div class="cn">读作「'+p.cn+'」</div></button>';
+}
+function renderTable(){
+  var html='<h2 class="sec" style="margin-top:18px">📚 48 个音标总表</h2>'
+    +'<p class="sub">点任意一个音标，就能听发音、看嘴巴小图和例词。🌱=刚学 🌟=答对过 ⭐=记得很牢</p>';
+  CATS.forEach(function(c){
+    html+='<div class="banner" style="background:'+c.color+'"><h3>'+c.title+'</h3><p>'+c.desc+'</p></div>';
+    if(c.id==="vl"||c.id==="vd"){
+      /* 成对对照表只在清辅音区出现一次 */
+      if(c.id==="vl"){
+        html+='<div class="card pairbox"><b style="font-size:16px">👯 清浊小伙伴对照表</b>'
+          +'<p class="sub" style="margin:4px 0 8px">每一对的嘴巴动作一模一样，区别只有喉咙：左边<b>不震动</b>（清），右边<b>嗡嗡震</b>（浊）。摸着喉咙读读看！</p>'
+          + PAIRS.map(function(pr){
+              return '<div class="pair-row">'
+                +'<button class="pair-chip" data-sym="'+pr[0]+'" style="background:#ff8a3d">/'+pr[0]+'/<small>清 · 不震动</small></button>'
+                +'<span class="pair-vs">⇄</span>'
+                +'<button class="pair-chip" data-sym="'+pr[1]+'" style="background:#ff7bac">/'+pr[1]+'/<small>浊 · 震动</small></button></div>';
+            }).join("")+'</div>';
+      }
+      var paired = ALL.filter(function(p){return p.cat===c.id && MATE[p.sym];});
+      var others = ALL.filter(function(p){return p.cat===c.id && !MATE[p.sym];});
+      html+='<p class="sub" style="margin-top:12px"><b>成对的小伙伴</b>（点开看看嘴巴小图）</p><div class="grid">'
+          + paired.map(pcardHTML).join("")+'</div>';
+      if(others.length){
+        html+='<p class="sub" style="margin-top:14px"><b>'+(c.id==="vd"?"鼻音和滑音朋友（喉咙都震动）":"哈气小伙伴")+'</b></p><div class="grid">'
+            + others.map(pcardHTML).join("")+'</div>';
+      }
+    }else{
+      html+='<div class="grid" style="margin-top:12px">'
+          + ALL.filter(function(p){return p.cat===c.id;}).map(pcardHTML).join("")+'</div>';
+    }
+  });
+  app.innerHTML=html;
+  bindSymCards();
+}
+function bindSymCards(){
+  app.querySelectorAll("[data-sym]").forEach(function(b){
+    b.onclick=function(){ openDetail(b.dataset.sym); };
+  });
+}
+function openDetail(sym){
+  var p=BY[sym], mate=MATE[sym];
+  var sheet=document.getElementById("sheet");
+  sheet.innerHTML='<button class="close" id="sheetClose" aria-label="关闭">✕</button>'
+    +'<span class="tag" style="background:'+CAT[p.cat].color+'">'+CAT[p.cat].title+'</span>'
+    +'<div class="detail-top"><div><div class="big-sym" style="color:'+CAT[p.cat].color+'">'+p.sym+'</div>'
+    +'<div class="cn-big">读作「'+p.cn+'」</div></div>'+mouthSVG(p,"mouth-big")+'</div>'
+    + voiceNote(p)
+    +'<p class="tip">💡 '+p.tip+'</p>'
+    +'<p class="sub" style="text-align:center">点例词听发音 👇</p>'+exButtons(p)
+    +(mate?'<p class="tip" style="font-size:14.5px">👯 它的小伙伴是 <b>/'+mate+'/</b>（'+(BY[mate].cat==="vd"?"浊辅音，喉咙震动":"清辅音，喉咙不震动")+'），嘴巴动作一样，摸摸喉咙比一比！</p>':"")
+    +'<div class="btn-row"><button class="btn blue" id="dListen">🔊 听例词</button>'
+    +'<button class="btn yellow" id="dSlow">🐢 慢慢读</button></div>'
+    +'<div class="btn-row"><button class="btn ghost" id="dLearn">🌱 我学会啦</button>'
+    +'<button class="btn" id="dQuiz">🎮 练一练这个音</button></div>';
+  showSheet();
+  document.getElementById("sheetClose").onclick=hideSheet;
+  document.getElementById("dListen").onclick=function(){ speak(p.ex[0].w); };
+  document.getElementById("dSlow").onclick=function(){ speakTwice(p.ex[0].w); };
+  document.getElementById("dLearn").onclick=function(){ markLearned(sym); save(); toast("🌱 记下啦，明天会提醒你复习 /"+sym+"/"); hideSheet(); if(view==="table")renderTable(); };
+  document.getElementById("dQuiz").onclick=function(){ hideSheet(); startSession({title:"练一练 /"+sym+"/",pool:[sym].concat(sample(SYMS.filter(function(s){return s!==sym;}),7)),count:6,mode:"mix"}); };
+  bindSpeak(sheet);
+  speak(p.ex[0].w);
+}
+function showSheet(){ document.getElementById("overlay").classList.add("show"); }
+function hideSheet(){ document.getElementById("overlay").classList.remove("show"); }
+document.getElementById("overlay").addEventListener("click",function(e){ if(e.target===this) hideSheet(); });
+function confirmSheet(title,text,onYes){
+  var sheet=document.getElementById("sheet");
+  sheet.innerHTML='<div style="text-align:center">'+mascotSVG(90)+'<h3 style="font-size:20px;margin:8px 0 4px">'+title+'</h3>'
+    +'<p class="sub">'+text+'</p><div class="btn-row"><button class="btn ghost" id="cfNo">先不要</button>'
+    +'<button class="btn pink" id="cfYes">确定</button></div></div>';
+  showSheet();
+  document.getElementById("cfNo").onclick=hideSheet;
+  document.getElementById("cfYes").onclick=function(){ hideSheet(); onYes(); };
+}
+function bindSpeak(root){
+  (root||app).querySelectorAll("[data-speak]").forEach(function(b){
+    b.onclick=function(e){ e.stopPropagation(); speak(b.dataset.speak);
+      b.classList.remove("speaking"); void b.offsetWidth; b.classList.add("speaking"); };
+  });
+}
+
+/* ================================================================
+   闯关学习：翻卡学新音 → 小测验
+================================================================ */
+var lesson=null;
+function startLesson(i){
+  lesson={level:i, idx:0, flipped:false};
+  view="lesson"; refreshHeader(); window.scrollTo(0,0);
+  renderLearnCard();
+}
+function renderLearnCard(){
+  var L=LEVELS[lesson.level], sym=L.syms[lesson.idx], p=BY[sym];
+  markLearned(sym); save();
+  var html='<div class="q-head"><button class="x" id="backBtn" aria-label="返回地图">✕</button>'
+    +'<div class="progress"><i style="width:'+Math.round(lesson.idx/L.syms.length*100)+'%"></i></div>'
+    +'<b>'+(lesson.idx+1)+' / '+L.syms.length+'</b></div>'
+    +'<h2 class="q-title">'+L.icon+' '+L.title+'</h2>'
+    +'<p class="q-sub">先听一听，再看看嘴巴小图，跟着读出来。点卡片可以翻面看例词哦！</p>'
+    +'<div class="flip-wrap"><div class="flip'+(lesson.flipped?" flipped":"")+'" id="flipCard">'
+    /* 正面 */
+    +'<div class="face"><span class="tag" style="background:'+CAT[p.cat].color+'">'+CAT[p.cat].title+'</span>'
+    +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center">'
+    +'<div class="big-sym" style="color:'+CAT[p.cat].color+'">'+p.sym+'</div>'+mouthSVG(p,"mouth-big")+'</div>'
+    +'<div class="cn-big">读作「'+p.cn+'」</div>'+voiceNote(p)
+    +'<p class="sub" style="margin-top:12px">👆 点卡片翻面，看发音小窍门和例词</p></div>'
+    /* 背面 */
+    +'<div class="face back"><div style="font-size:40px;font-weight:900;color:'+CAT[p.cat].color+'">'+p.sym+' <span style="font-size:17px;color:var(--ink)">「'+p.cn+'」</span></div>'
+    +mouthSVG(p,"mouth-big")
+    +'<p class="tip">💡 '+p.tip+'</p>'+exButtons(p)+'</div>'
+    +'</div></div>'
+    +'<div class="dots">'+L.syms.map(function(_,j){
+        return '<i class="'+(j===lesson.idx?"on":(j<lesson.idx?"done":""))+'"></i>';}).join("")+'</div>'
+    +'<div class="btn-row"><button class="btn blue" id="listenBtn">🔊 听例词</button>'
+    +'<button class="btn yellow" id="slowBtn">🐢 慢慢读</button>'
+    +'<button class="btn ghost" id="flipBtn">🔄 翻面</button></div>'
+    +'<button class="btn big" id="nextBtn">'+(lesson.idx<L.syms.length-1?"学会啦，下一个 ➜":"都学完啦，开始小测验 🎮")+'</button>';
+  app.innerHTML=html;
+  document.getElementById("backBtn").onclick=function(){ go("map"); };
+  document.getElementById("flipCard").onclick=function(){
+    lesson.flipped=!lesson.flipped;
+    document.getElementById("flipCard").classList.toggle("flipped",lesson.flipped);
+  };
+  document.getElementById("flipBtn").onclick=function(e){ e.stopPropagation();
+    lesson.flipped=!lesson.flipped;
+    document.getElementById("flipCard").classList.toggle("flipped",lesson.flipped); };
+  document.getElementById("listenBtn").onclick=function(){ speak(p.ex[0].w); };
+  document.getElementById("slowBtn").onclick=function(){ speakTwice(p.ex[0].w); };
+  document.getElementById("nextBtn").onclick=function(){
+    if(lesson.idx<L.syms.length-1){ lesson.idx++; lesson.flipped=false; renderLearnCard(); speak(BY[L.syms[lesson.idx]].ex[0].w); }
+    else startSession({title:L.title+" · 小测验", pool:L.syms.slice(), count:Math.min(8,L.syms.length+3),
+                       mode:"mix", level:lesson.level});
+  };
+  bindSpeak(app);
+}
+
+/* ================================================================
+   游戏练习 / 复习 / 小测验（同一套引擎）
+   题型: listen 听音选音标 | word 看音标选例词 | listenWord 听词选音标 | mouth 看口型选音标
+================================================================ */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function sample(a,n){ return shuffle(a).slice(0,n); }
+var session=null;
+function renderPractice(){
+  var learned=Object.keys(S.learned);
+  var pool = learned.length>=4 ? learned : SYMS;
+  var modes=[
+    ["listen","🎧","var(--blue)","听音选音标","听一听例词，选出里面藏着的音标。耳朵竖起来！"],
+    ["word","🖼️","var(--pink)","看音标选例词","看到音标，找出带这个音的单词和图片。"],
+    ["listenWord","🔊","var(--purple)","听词选音标","听单词、看单词，选出它最关键的那个音。"],
+    ["mouth","👄","var(--orange)","看口型选音标","看嘴巴小图猜一猜：舌头在哪？嘴唇什么样？"],
+    ["mix","🎲","var(--green)","混合大挑战","四种题型混在一起，10 道题，看你能连对几个！"]
+  ];
+  app.innerHTML='<h2 class="sec" style="margin-top:18px">🎮 玩游戏练音标</h2>'
+    +'<p class="sub">'+(learned.length>=4
+        ? "用你学过的 "+learned.length+" 个音标出题。答对 +10 ⭐，连对有火焰 🔥，答错的音会进入复习队列，反复出现直到记住！"
+        : "先去闯关地图学几个音标，游戏会更好玩哦。现在先用全部 48 个音标热热身！")+'</p>'
+    + modes.map(function(m){
+        return '<button class="mode-card" data-mode="'+m[0]+'"><span class="ic" style="background:'+m[2]+'">'+m[1]+'</span>'
+          +'<span><b>'+m[3]+'</b><span>'+m[4]+'</span></span><b style="font-size:24px">›</b></button>';
+      }).join("")
+    + rateHTML();
+  app.querySelectorAll("[data-mode]").forEach(function(b){
+    b.onclick=function(){ startSession({title:"游戏练习",pool:pool,count:10,mode:b.dataset.mode}); };
+  });
+  bindRate();
+}
+function renderReview(){
+  var due=dueList(), wrong=S.wrong.slice();
+  var html='<h2 class="sec" style="margin-top:18px">🔁 复习小站</h2>'
+    +'<p class="sub">记住一个音的秘密：今天学，明天复习，3 天后、7 天后、14 天后再各复习一次，就很难忘啦。这叫「遗忘曲线」小魔法 ✨</p>'
+    +'<section class="card hero"><div class="mascot">'+mascotSVG(96)+'</div><div class="bubble"><b>'
+    +(due.length||wrong.length ? "有音标在等你复习哦！" : "太棒了，现在没有要复习的音标 🎉")
+    +'</b><p>到期复习 <b>'+due.length+'</b> 个 · 错题队列 <b>'+wrong.length+'</b> 个 · 已学 <b>'+learnedCount()+' / 48</b> 个。'
+    +'答错的音会自动进错题队列，反复出现，答对了才离开。</p></div></section>';
+  if(due.length) html+='<h2 class="sec">⏰ 到期复习</h2><div class="chip-row">'
+    + due.map(function(s){return '<button class="chip" data-sym="'+s+'">/'+s+'/ 🔊</button>';}).join("")+'</div>';
+  if(wrong.length) html+='<h2 class="sec">💪 错题队列（再练练就记住啦）</h2><div class="chip-row">'
+    + wrong.map(function(s){return '<button class="chip" data-sym="'+s+'">/'+s+'/ 🔊</button>';}).join("")+'</div>';
+  var pool = due.concat(wrong.filter(function(s){return due.indexOf(s)<0;}));
+  if(pool.length){
+    html+='<button class="btn big" id="reviewBtn" style="margin-top:14px">🔁 开始复习（'+Math.min(10,Math.max(pool.length,6))+' 道题）</button>';
+  }else if(learnedCount()){
+    html+='<button class="btn big blue" id="reviewBtn" style="margin-top:14px">🎮 没到期也能练：随机复习学过的音</button>';
+    pool=Object.keys(S.learned);
+  }else{
+    html+='<button class="btn big" id="toMapBtn" style="margin-top:14px">🗺️ 先去闯第 1 关</button>';
+  }
+  if(S.hearts<=0) html+='<button class="btn big pink" id="heartBtn" style="margin-top:12px">❤️ 爱心用完啦，点我免费补满</button>';
+  html+=badgesHTML();
+  app.innerHTML=html;
+  bindSymCards();
+  var rb=document.getElementById("reviewBtn");
+  if(rb) rb.onclick=function(){ startSession({title:"复习时间",pool:pool,count:Math.min(10,Math.max(pool.length,6)),mode:"mix",review:true}); };
+  var tm=document.getElementById("toMapBtn"); if(tm) tm.onclick=function(){go("map");};
+  var hb=document.getElementById("heartBtn"); if(hb) hb.onclick=function(){S.hearts=5;save();popPill("pillHeart");renderReview();};
+}
+function makeQuestion(sym, mode, pool){
+  var p=BY[sym];
+  var types=["listen","word","listenWord","mouth"];
+  var type = mode==="mix" ? types[Math.floor(Math.random()*types.length)] : mode;
+  /* 干扰项: 优先同类 + 清浊小伙伴, 更有挑战 */
+  var others=SYMS.filter(function(s){return s!==sym;});
+  var prefer=others.filter(function(s){return BY[s].cat===p.cat;});
+  var distract=sample(prefer.length>=3?prefer:others,3);
+  if(MATE[sym] && distract.indexOf(MATE[sym])<0) distract[0]=MATE[sym];
+  var ex=p.ex[Math.floor(Math.random()*p.ex.length)];
+  return {sym:sym,type:type,ex:ex,options:shuffle([sym].concat(distract)),answered:false};
+}
+function startSession(cfg){
+  var syms=[];
+  /* 错题优先塞进题目里 */
+  var priority=(cfg.pool||[]).filter(function(s){return S.wrong.indexOf(s)>=0;});
+  var rest=shuffle((cfg.pool||[]).filter(function(s){return S.wrong.indexOf(s)<0;}));
+  var ordered=priority.concat(rest);
+  while(syms.length<cfg.count && ordered.length){
+    syms.push(ordered[syms.length%ordered.length]);
+  }
+  session={cfg:cfg,queue:syms.map(function(s){return makeQuestion(s,cfg.mode,cfg.pool);}),
+           idx:0,right:0,total:0,xpEarned:0,retried:{}};
+  view="quiz"; refreshHeader(); window.scrollTo(0,0);
+  renderQuestion(true);
+}
+function renderQuestion(first){
+  var q=session.queue[session.idx], p=BY[q.sym];
+  var pct=Math.round(session.idx/session.queue.length*100);
+  var head='<div class="q-head"><button class="x" id="qBack" aria-label="退出">✕</button>'
+    +'<div class="progress"><i style="width:'+pct+'%"></i></div>'
+    +'<b>'+(session.idx+1)+' / '+session.queue.length+'</b></div>';
+  var body="";
+  if(q.type==="listen"){
+    body='<h2 class="q-title">🎧 听一听，选出听到的音标</h2><p class="q-sub">点大喇叭可以再听一次。例词里藏着这个音哦！</p>'
+      +'<button class="listen-big" id="qListen" aria-label="播放例词">🔊</button>'
+      +'<p style="text-align:center"><button class="btn ghost" id="qSlow" style="padding:9px 18px">🐢 慢慢听</button></p>';
+  }else if(q.type==="listenWord"){
+    body='<h2 class="q-title">🔊 听单词，选出它最关键的音</h2><p class="q-sub">听一听，再看看单词长什么样。</p>'
+      +'<div class="card q-show"><div class="word">'+(EMOJI[q.ex.w]||"")+' '+q.ex.w+'</div>'
+      +'<p class="sub" style="margin:4px 0 10px">'+q.ex.cn+'</p>'
+      +'<button class="btn blue" id="qListen">🔊 听一听</button> '
+      +'<button class="btn yellow" id="qSlow">🐢 慢慢听</button></div>';
+  }else if(q.type==="mouth"){
+    body='<h2 class="q-title">👄 看嘴巴小图，猜猜是哪个音</h2><p class="q-sub">舌头在哪里？嘴唇是什么形状？喉咙震不震？</p>'
+      +'<div class="card q-show">'+mouthSVG(p,"mouth-big")+voiceNote(p)
+      +'<p style="margin:12px 0 0"><button class="btn blue" id="qListen">🔊 听个例词帮帮忙</button></p></div>';
+  }else{ /* word */
+    body='<h2 class="q-title">🖼️ 哪个单词里有这个音？</h2><p class="q-sub">先点喇叭听听这个音的例词，再选一选。</p>'
+      +'<div class="card q-show"><div class="big-sym" style="color:'+CAT[p.cat].color+'">'+p.sym+'</div>'
+      +'<p class="sub" style="margin:2px 0 10px">读作「'+p.cn+'」</p>'
+      +'<button class="btn blue" id="qListen">🔊 听例词</button></div>';
+  }
+  var opts;
+  if(q.type==="word"){
+    opts=q.options.map(function(s){
+      var e=BY[s].ex[0];
+      return '<button class="opt" data-opt="'+s+'">'+(EMOJI[e.w]||"🔤")+' '+e.w+'<small>'+e.cn+'</small></button>';
+    }).join("");
+  }else{
+    opts=q.options.map(function(s){
+      return '<button class="opt" data-opt="'+s+'">/'+s+'/<small>「'+BY[s].cn+'」</small></button>';
+    }).join("");
+  }
+  app.innerHTML=head+body+'<div class="opts" id="opts">'+opts+'</div>';
+  document.getElementById("qBack").onclick=function(){ hideFeedback(); go(session.cfg.level!==undefined?"map":"practice"); };
+  var lb=document.getElementById("qListen");
+  if(lb) lb.onclick=function(){ speak(q.ex.w); lb.classList.remove("ringing"); void lb.offsetWidth; lb.classList.add("ringing"); };
+  var sb=document.getElementById("qSlow");
+  if(sb) sb.onclick=function(){ speak(q.ex.w,true); };
+  app.querySelectorAll("[data-opt]").forEach(function(b){
+    b.onclick=function(e){ answer(b,q,e); };
+  });
+  if(first && (q.type==="listen"||q.type==="listenWord")) setTimeout(function(){speak(q.ex.w);},350);
+}
+function answer(btn,q,ev){
+  if(q.answered) return; q.answered=true;
+  var chosen=btn.dataset.opt, ok=chosen===q.sym, p=BY[q.sym];
+  session.total++;
+  app.querySelectorAll("[data-opt]").forEach(function(b){
+    b.disabled=true;
+    if(b.dataset.opt===q.sym) b.classList.add("right");
+    else if(b===btn && !ok) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  recordAnswer(q.sym, ok);
+  var fb=document.getElementById("feedback");
+  if(ok){
+    session.right++; S.combo++; S.bestCombo=Math.max(S.bestCombo,S.combo);
+    if(S.combo>0 && S.combo%5===0 && S.hearts<5){ S.hearts++; popPill("pillHeart"); }
+    session.xpEarned+=10; addXP(10, ev.clientX, ev.clientY);
+    sndGood(); buzz(35); popPill("pillFire");
+    document.getElementById("fbTitle").textContent =
+      (S.combo>=3 ? "🔥 连对 "+S.combo+" 题！"+PRAISE[Math.floor(Math.random()*PRAISE.length)]
+                  : PRAISE[Math.floor(Math.random()*PRAISE.length)]);
+    document.getElementById("fbText").innerHTML =
+      "/"+q.sym+"/ 读作「"+p.cn+"」，比如 <b>"+q.ex.w+"</b>（"+q.ex.cn+"）。"+p.tip.replace(/<[^>]+>/g,"");
+    fb.className="feedback good show";
+  }else{
+    S.combo=0; S.hearts=Math.max(0,S.hearts-1); save(); popPill("pillHeart");
+    sndBad(); buzz([60,40,60]);
+    document.getElementById("fbTitle").textContent = ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)];
+    document.getElementById("fbText").innerHTML =
+      "正确答案是 <b>/"+q.sym+"/</b>，读作「"+p.cn+"」，比如 <b>"+q.ex.w+"</b>（"+q.ex.cn+"）。"
+      +(MATE[q.sym] && chosen===MATE[q.sym] ? "你选的是它的小伙伴 /"+chosen+"/，嘴巴动作一样，区别在喉咙震不震，摸摸看！" : p.tip.replace(/<[^>]+>/g,""))
+      +" 这个音已经进复习队列，等会儿还会再出现哦。";
+    fb.className="feedback bad show";
+    /* 错题在本轮稍后重复出现, 直到答对 */
+    if(!session.retried[q.sym]){
+      session.retried[q.sym]=true;
+      var again=makeQuestion(q.sym, session.cfg.mode, session.cfg.pool);
+      session.queue.splice(Math.min(session.idx+3, session.queue.length),0,again);
+    }
+  }
+  save(); refreshHeader();
+  speak(q.ex.w);
+  document.getElementById("fbBtn").textContent =
+    session.idx<session.queue.length-1 ? "继续 ➜" : "看成绩 🏁";
+  document.getElementById("fbBtn").onclick=function(){
+    hideFeedback();
+    if(session.idx<session.queue.length-1){ session.idx++; renderQuestion(true); }
+    else finishSession();
+  };
+}
+function hideFeedback(){ document.getElementById("feedback").classList.remove("show"); }
+function finishSession(){
+  var cfg=session.cfg;
+  var acc=session.total? session.right/session.total : 0;
+  var stars=acc>=.9?3:(acc>=.65?2:1);
+  var bonus=0, unlockedMsg="";
+  if(cfg.level!==undefined){
+    var first=!S.completed[cfg.level];
+    if(stars>(S.completed[cfg.level]||0)) S.completed[cfg.level]=stars;
+    if(first){ bonus=20; addXP(bonus);
+      if(cfg.level+1<LEVELS.length) unlockedMsg="🔓 新关卡解锁啦：第 "+(cfg.level+2)+" 关「"+LEVELS[cfg.level+1].title+"」！";
+      else unlockedMsg="🏆 全部 10 关都完成啦，你是音标小达人！";
+    }
+  }
+  if(cfg.review){ S.reviewsDone++; }
+  if(S.hearts<=0) S.hearts=3; /* 孩子友好: 不让爱心卡住学习 */
+  save();
+  sndWin(); confetti(); buzz([40,40,80]);
+  view="done"; refreshHeader(); window.scrollTo(0,0);
+  app.innerHTML='<section class="card done-hero"><div class="mascot">'+mascotSVG(150,"cheer")+'</div>'
+    +'<h2 style="font-size:26px;margin:6px 0 0">'+(acc>=.65?"太棒啦，你完成啦！🎉":"完成啦，勇气可嘉！💪")+'</h2>'
+    +'<div class="big-stars">'+"⭐".repeat(stars)+'<span class="off">'+"⭐".repeat(3-stars)+'</span></div>'
+    +(unlockedMsg?'<p style="font-weight:900;color:var(--green-d);font-size:16.5px">'+unlockedMsg+'</p>':"")
+    +'<div class="stat-row">'
+    +'<div class="card stat"><b>'+session.right+" / "+session.total+'</b><span>答对题目</span></div>'
+    +'<div class="card stat"><b>+'+(session.xpEarned+bonus)+' ⭐</b><span>赚到经验</span></div>'
+    +'<div class="card stat"><b>🔥 '+S.bestCombo+'</b><span>最高连对</span></div></div>'
+    +(S.wrong.length?'<p class="sub">还有 '+S.wrong.length+' 个音在复习队列里等你，明天复习一下就记住啦 🔁</p>':"")
+    +'<button class="btn big" id="doneMap">🗺️ 回闯关地图</button>'
+    +'<div class="btn-row"><button class="btn blue" id="doneAgain">🎮 再玩一轮</button>'
+    +'<button class="btn ghost" id="doneTable">📚 看音标总表</button></div></section>';
+  document.getElementById("doneMap").onclick=function(){go("map");};
+  document.getElementById("doneAgain").onclick=function(){go("practice");};
+  document.getElementById("doneTable").onclick=function(){go("table");};
+}
+
+/* ---------------- boot ---------------- */
+save();
+go("map");
+</script>
+</body>
+</html>
