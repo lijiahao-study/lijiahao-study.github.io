@@ -168,6 +168,18 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .pill.fire .flame{display:inline-block;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .pill.fire.hot{background:#ffe3c2;color:#d9480f}
 .pill.fire.blaze{background:#ffd8a8;color:#c2255c;border-color:#ffa94d}
+/* 连对小火花：连对满 2 题才亮徽章，答错/新一组立即熄灭 */
+.pill.fire{display:none;white-space:nowrap}
+.pill.fire.on{display:inline-flex;animation:sparkIn .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes sparkIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.spark-toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));z-index:58;
+  transform:translate(-50%,-16px) scale(.92);opacity:0;pointer-events:none;
+  max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:#fff4e8;color:#d9480f;border:2px solid #ffd8b3;border-radius:99px;
+  padding:8px 16px;font-size:14.5px;font-weight:900;box-shadow:0 8px 22px rgba(217,72,15,.18);
+  transition:opacity .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.spark-toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+@media (prefers-color-scheme:dark){.spark-toast{background:#38220f;border-color:#6b421c;color:#ffa94d}}
 .icon-btn.off{opacity:.35;filter:grayscale(1)}
 @media (prefers-color-scheme:dark){.pill.fire{background:#38220f;border-color:#6b421c;color:#ffa94d}}
 .hearts{letter-spacing:1px;font-size:15px;white-space:nowrap;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
@@ -600,7 +612,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
     <button class="backup-entry" id="backup-entry">💾 战绩备份 · 换手机搬战绩</button>
-    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个老师划的范围）· 新增今日先刷弱项提示 · 12-29 15:00 更新</p>
+    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个老师划的范围）· 新增连对小火花 · 12-30 15:00 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
@@ -610,7 +622,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     </div>
     <div class="bar quiz-bar" aria-hidden="true"><i id="prog"></i></div>
     <div class="hud">
-      <span class="pill fire" id="streak-pill"><span class="flame" id="streak-flame">🔥</span> 连对 <span id="streak-n">0</span></span>
+      <span class="pill fire" id="streak-pill" aria-live="polite"><span class="flame" id="streak-flame">🔥</span> 连对 x<span id="streak-n">0</span></span>
       <span class="pill">⭐ <span id="xp-n">0</span> <span class="sub">XP</span></span>
       <span class="pill">⏱ <span id="timer">0:00</span></span>
       <span class="pill" id="mode-pill">随机组</span>
@@ -973,6 +985,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="spark-toast" id="spark-toast" aria-live="polite"></div>
 <div class="confetti hidden" id="confetti"></div>
 
 <script>
@@ -2444,6 +2457,7 @@ function startRound(mode, specificWrong){
   if (!list.length){ toast("没有可刷的题，先刷一组随机吧"); return; }
   round = { list:list, idx:0, mode:mode, right:0, xp:0, streak:0, maxStreak:0, hearts:5,
             startAt:Date.now(), results:[], timerId:null };
+  hideSpark(); /* 新一组/切科目后连对从零开始 */
   var pill = $("mode-pill");
   pill.className = "pill" + (mode === "key" ? " key" : "");
   pill.textContent = mode === "wrong" ? "📕 错题组" :
@@ -2459,10 +2473,26 @@ function renderStreak(){
   var n = round ? round.streak : 0;
   $("streak-n").textContent = n;
   var pill = $("streak-pill");
+  pill.classList.toggle("on", n >= 2); /* 连对小火花：满 2 题才显示，答错清零即熄灭 */
   pill.classList.toggle("hot", n >= 3 && n < 8);
   pill.classList.toggle("blaze", n >= 8);
   $("streak-flame").style.transform = "scale(" + (1 + Math.min(n,12) * 0.07) + ")";
-  pill.style.transform = n >= 5 ? "scale(1.06)" : "";
+}
+/* 连对里程碑小庆祝：只在正好 3/5/8/10 时弹一次，1.5 秒自动消失，不挡点击 */
+var SPARK_MSG = { 3:"🔥 连对3题，手感来了！", 5:"🔥 连对5题，稳住！",
+                  8:"🔥 连对8题，这组要封神了！", 10:"🔥 连对10题，奶蛙都看呆了！" };
+var sparkTimer = null;
+function showSpark(n){
+  if (!SPARK_MSG[n]) return;
+  var t = $("spark-toast");
+  t.textContent = SPARK_MSG[n];
+  t.classList.add("show");
+  clearTimeout(sparkTimer);
+  sparkTimer = setTimeout(hideSpark, 1500);
+}
+function hideSpark(){
+  clearTimeout(sparkTimer);
+  $("spark-toast").classList.remove("show");
 }
 function renderHearts(){
   var h = "";
@@ -2542,6 +2572,7 @@ function judge(q, ev){
     if (round.mode === "wrong" && st.wrongBook[q.id]) delete st.wrongBook[q.id];
     if (round.streak > 0 && round.streak % 5 === 0){ sndMilestone(); buzz([30,50,30]); }
     else { sndRight(); buzz(35); }
+    showSpark(round.streak);
   } else {
     round.streak = 0;
     round.hearts = Math.max(0, round.hearts - 1);
@@ -2744,6 +2775,7 @@ $("confirm-btn").onclick = function(ev){ judge(round.list[round.idx], ev); };
 $("next-btn").onclick = nextQuestion;
 $("quit-btn").onclick = function(){
   if (round) clearInterval(round.timerId);
+  hideSpark();
   hideSheet(); renderHome(); show("home");
   toast("已退出本组，答过的题已计入战绩");
 };
