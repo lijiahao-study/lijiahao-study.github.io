@@ -61,6 +61,15 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .speech{background:linear-gradient(135deg,var(--naiwa-bg),var(--card) 60%);border:2px solid var(--naiwa);border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.55;box-shadow:var(--shadow)}
 .speech b{color:var(--green-d)}
 @media (prefers-color-scheme:dark){.speech b{color:var(--green)}}
+/* 每日一句：纯展示横幅，按日期轮换，不挡点击 */
+.daily-quote{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;
+  background:linear-gradient(135deg,var(--green-bg),var(--card) 72%);
+  border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line)}
+.daily-quote .dq-tag{flex:none;background:var(--naiwa);color:#5c4200;font-size:12px;font-weight:900;
+  letter-spacing:.04em;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.daily-quote .dq-text{flex:1;min-width:0;font-size:14.5px;font-weight:700;line-height:1.55}
+.daily-quote .dq-date{flex:none;color:var(--sub);font-size:12px;font-weight:700;
+  text-align:right;line-height:1.45;white-space:pre-line}
 .sec-title{font-size:15px;font-weight:900;margin:22px 2px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sec-title .hint{font-weight:500;color:var(--sub);font-size:12.5px}
 .today-first{display:flex;width:100%;text-align:left;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;background:linear-gradient(135deg,var(--naiwa-bg),var(--card) 68%);border:2px solid var(--naiwa-deep);border-radius:18px;box-shadow:0 4px 0 var(--naiwa-deep);transition:transform .12s,box-shadow .12s}
@@ -529,6 +538,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       </div>
     </div>
     <div class="speech" id="hero-speech"><b>点科目卡片直接开刷</b>，一组 20 题只要几分钟。时间紧就切「⭐ 重点速刷」，只抓必背高频。</div>
+    <div class="daily-quote" role="note" aria-label="今日一句">
+      <span class="dq-tag">今日一句</span>
+      <span class="dq-text" id="dq-text">先刷一组 20 题，手感比焦虑管用。</span>
+      <span class="dq-date" id="dq-date"></span>
+    </div>
     <noscript><div class="speech" style="margin-top:10px">当前打开方式禁用了脚本，刷题功能用不了。请用手机自带浏览器（Safari / 系统浏览器）打开这个文件再刷。</div></noscript>
     <button class="today-first" id="today-first" aria-label="今日先刷">
       <span class="tf-main">
@@ -617,7 +631,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
     <button class="backup-entry" id="backup-entry">💾 战绩备份 · 换手机搬战绩</button>
-    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个按老师文档更正）· 新增连对小火花+马原主观题速背包 · 12-30 23:10 更新</p>
+    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个按老师文档更正）· 新增连对小火花+马原主观题速背包 · 新增每日一句 · 12-31 15:00 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
@@ -2373,6 +2387,27 @@ function renderStartBtn(){
     (n < 20 ? " · 这个板块只有 " + pool.length + " 题，全刷" : "") + " · 答错自动进错题本</small>";
 }
 
+/* 每日一句：按本地日期确定性轮换（同一天刷新不变、次日自动换一句），
+   纯展示，不写 localStorage、不碰进度/错题本等任何现有逻辑。 */
+var DAILY_QUOTES = [
+  "先刷一组 20 题，手感比焦虑管用。",
+  "错题不是扣分，是考前免费排雷。",
+  "今天多记住一个采分点，考场少慌一分钟。",
+  "不用全背完，先把高频的拿稳。",
+  "刷到错的别跳过，弄懂它就赚了。",
+  "一组一组来，六门也能一门门过。",
+  "现在的每一题，都在给考场攒底气。"
+];
+function renderDailyQuote(){
+  var text = $("dq-text"), date = $("dq-date");
+  if (!text || !date) return;
+  var now = new Date();
+  var dayNo = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  text.textContent = DAILY_QUOTES[((dayNo % DAILY_QUOTES.length) + DAILY_QUOTES.length) % DAILY_QUOTES.length];
+  date.textContent = (now.getMonth() + 1) + "月" + now.getDate() + "日\n" +
+    "周" + "日一二三四五六".charAt(now.getDay());
+}
+
 /* 今日先刷：只读各科已加载的错题本（启动时从 shuati-v1:<科目id> 读入 store），
    不写 localStorage、不改键名与进度/错题本逻辑；点击与点科目卡片走同一入口。 */
 function renderTodayFirst(){
@@ -2416,7 +2451,7 @@ function renderTodayFirst(){
 }
 
 function renderHome(){
-  safe(renderExam); safe(renderSubjects); safe(renderTodayFirst); safe(renderMode); safe(renderBlocks); safe(renderStartBtn);
+  safe(renderExam); safe(renderSubjects); safe(renderDailyQuote); safe(renderTodayFirst); safe(renderMode); safe(renderBlocks); safe(renderStartBtn);
   var st = subjectStore();
   $("cur-subject-name").textContent = curSubject.short;
   $("st-xp").textContent = st.xp;
