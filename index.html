@@ -82,6 +82,22 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .today-first .tf-count small{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-top:1px}
 .today-first .tf-go{font-weight:900;font-size:14px;color:var(--green-d);white-space:nowrap;margin-top:5px}
 @media (prefers-color-scheme:dark){.today-first .tf-go{color:var(--green)}}
+/* 错题回顾小徽章：今日先刷下方的一条小胶囊，只读汇总六门错题总数 */
+.wrong-badge{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:9px 14px;
+  min-height:44px;border-radius:99px;border:2px solid var(--line);font-size:13.5px;font-weight:800;
+  line-height:1.45;text-align:left;box-shadow:0 3px 0 var(--line);
+  animation:wrongBadgeIn .35s ease both;transition:transform .1s,box-shadow .1s}
+@keyframes wrongBadgeIn{from{opacity:0}to{opacity:1}}
+.wrong-badge .wb-text{flex:1;min-width:0}
+.wrong-badge .wb-go{flex:none;font-weight:900;white-space:nowrap}
+.wrong-badge.has-wrong{background:linear-gradient(135deg,var(--red-bg),var(--card) 78%);
+  border-color:var(--red);color:var(--ink);box-shadow:0 3px 0 var(--red)}
+.wrong-badge.has-wrong:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red)}
+.wrong-badge.has-wrong .wb-go{color:var(--red-d)}
+@media (prefers-color-scheme:dark){.wrong-badge.has-wrong .wb-go{color:var(--red)}}
+.wrong-badge.is-empty{background:linear-gradient(135deg,var(--green-bg),var(--card) 78%);
+  color:var(--sub);-webkit-text-fill-color:var(--sub);cursor:default;opacity:1}
+@media (prefers-reduced-motion:reduce){.wrong-badge{animation:none}}
 .exam-panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 .exam-next-label{font-size:12.5px;font-weight:900;color:var(--green-d);letter-spacing:.04em}
 @media (prefers-color-scheme:dark){.exam-next-label{color:var(--green)}}
@@ -554,6 +570,10 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
         <span class="tf-go" id="tf-go" style="display:block">选科目 ↓</span>
       </span>
     </button>
+    <button class="wrong-badge is-empty" id="wrong-badge" disabled aria-label="错题本空空的，保持住">
+      <span class="wb-text" id="wrong-badge-text">✨ 错题本空空的，保持住</span>
+      <span class="wb-go" id="wrong-badge-go" aria-hidden="true"></span>
+    </button>
     <div class="sec-title">选科目 <span class="hint">期末六门，按考试日期排 · 点卡片直接开始刷</span></div>
     <div class="subjects" id="subjects"><button class="subject"><span class="badge">点我进专区</span><div class="ic">🖋️</div><div class="nm">文学鉴赏</div><div class="exam">🗓 1月4日周一 14:00-16:00<br><span class="days">⏳ 还有 8 天</span></div><div class="meta">开卷考 · 模板速背+仿真题+范文</div><div class="go">进专区背模板 →</div></button><button class="subject on"><span class="badge">点我开刷</span><div class="ic">📕</div><div class="nm">马克思主义基本原理</div><div class="exam">🗓 1月5日周二 10:10-12:10<br><span class="days">⏳ 还有 9 天</span></div><div class="meta">校准版题池 · 去重后 279 题 · 单选 148 / 多选 131 · ⭐重点 70 题</div><div class="go">开始刷题 →</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">🌏</div><div class="nm">国际贸易学</div><div class="exam">🗓 1月5日周二 16:10-18:10<br><span class="days">⏳ 还有 9 天</span></div><div class="meta">已上线 · 点卡片进专区</div><div class="go">进专区复习 →</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">📈</div><div class="nm">宏观经济学</div><div class="exam">🗓 1月6日周三 14:00-16:00<br><span class="days">⏳ 还有 10 天</span></div><div class="meta">按复习大纲 · 题库+公式+名词解释</div><div class="go">进专区复习 →</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">📐</div><div class="nm">线性代数</div><div class="exam">🗓 1月7日周四 14:00-16:00<br><span class="days">⏳ 还有 11 天</span></div><div class="meta">已上线 · 点卡片进专区</div><div class="go">进专区复习 →</div></button><button class="subject"><span class="badge">点我进专区</span><div class="ic">💰</div><div class="nm">金融学</div><div class="exam">🗓 1月8日周五 10:10-12:10<br><span class="days">⏳ 还有 12 天</span></div><div class="meta">学习通原题29题 + 仿真补充</div><div class="go">进专区复习 →</div></button></div>
     <button class="notes-entry formula-entry" id="formula-entry">
@@ -631,7 +651,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
     <button class="backup-entry" id="backup-entry">💾 战绩备份 · 换手机搬战绩</button>
-    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个按老师文档更正）· 新增连对小火花+马原主观题速背包 · 新增每日一句 · 12-31 15:00 更新</p>
+    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个按老师文档更正）· 新增连对小火花+马原主观题速背包 · 新增每日一句 · 01-01 15:00 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
@@ -2450,8 +2470,44 @@ function renderTodayFirst(){
   }
 }
 
+/* 错题回顾小徽章：只读各科已加载的错题本汇总六门总数，
+   不写 localStorage、不改键名与进度/错题本逻辑；点击复用现有错题本页，
+   进错题最多那一门（并列时优先当前科目），0 道时禁用不可点。 */
+function renderWrongBadge(){
+  var badge = $("wrong-badge");
+  if (!badge) return;
+  var total = 0, best = null, bestN = 0;
+  SUBJECTS.forEach(function(s){
+    var st = store[s.id];
+    var n = (st && st.wrongBook) ? Object.keys(st.wrongBook).length : 0;
+    if (!isFinite(n) || n < 0) n = 0;
+    total += n;
+    if (n > bestN || (n === bestN && n > 0 && curSubject && s.id === curSubject.id)){
+      bestN = n; best = s;
+    }
+  });
+  if (total > 0 && best){
+    badge.className = "wrong-badge has-wrong";
+    badge.disabled = false;
+    $("wrong-badge-text").textContent = "📕 错题本里有 " + total + " 道 · 考前回顾一下";
+    $("wrong-badge-go").textContent = "去看 ›";
+    badge.setAttribute("aria-label", "错题本里共有 " + total + " 道，点我去看" + best.name + "错题本");
+    badge.onclick = function(){
+      curSubject = best; curBlock = "全部";
+      renderBook(); show("book");
+    };
+  } else {
+    badge.className = "wrong-badge is-empty";
+    badge.disabled = true;
+    badge.onclick = null;
+    $("wrong-badge-text").textContent = "✨ 错题本空空的，保持住";
+    $("wrong-badge-go").textContent = "";
+    badge.setAttribute("aria-label", "错题本空空的，保持住");
+  }
+}
+
 function renderHome(){
-  safe(renderExam); safe(renderSubjects); safe(renderDailyQuote); safe(renderTodayFirst); safe(renderMode); safe(renderBlocks); safe(renderStartBtn);
+  safe(renderExam); safe(renderSubjects); safe(renderDailyQuote); safe(renderTodayFirst); safe(renderWrongBadge); safe(renderMode); safe(renderBlocks); safe(renderStartBtn);
   var st = subjectStore();
   $("cur-subject-name").textContent = curSubject.short;
   $("st-xp").textContent = st.xp;
