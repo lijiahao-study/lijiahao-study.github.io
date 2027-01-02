@@ -141,6 +141,12 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .subject.soon{opacity:.62}
 .subject.soon .badge{background:var(--amber-bg);color:#9a6a00}
 @media (prefers-color-scheme:dark){.subject.soon .badge{color:var(--amber)}}
+/* 科目卡进度小徽章：只读已刷题数/正确率，没刷过是弱提示，不挤科目名 */
+.subject .prog{display:inline-block;max-width:100%;box-sizing:border-box;margin-top:8px;padding:3px 9px;
+  border-radius:12px;font-size:11.5px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.subject .prog.done{background:var(--green-bg);color:var(--green-d)}
+@media (prefers-color-scheme:dark){.subject .prog.done{color:var(--green)}}
+.subject .prog.none{border:1.5px dashed var(--line);color:var(--sub);font-weight:700}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
 .stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
 .stat .v{font-size:21px;font-weight:900;line-height:1.1}
@@ -651,7 +657,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
       <p class="exam-note">网页本身没法主动推送通知，导入日历后手机会提醒。</p>
     </div>
     <button class="backup-entry" id="backup-entry">💾 战绩备份 · 换手机搬战绩</button>
-    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个按老师文档更正）· 新增连对小火花+马原主观题速背包 · 新增每日一句 · 01-01 15:00 更新</p>
+    <p class="version-note">🐾 奶蛙爬行版 · 六门全齐：国贸原题10+仿真30 · 线代仿真42+计算自测8 · 公式专区44卡 · 名词解释62卡（国贸12个按老师文档更正）· 新增连对小火花+马原主观题速背包 · 新增每日一句 · 01-02 15:00 更新</p>
   </section>
 
   <section id="screen-quiz" class="hidden">
@@ -2322,13 +2328,22 @@ function renderSubjects(){
         " / 多选 " + s.questions.filter(function(q){return q.t==="多选";}).length +
         " · ⭐重点 " + keyPool(s).length + " 题"
       : s.desc;
+    /* 进度小徽章：只读启动时已从 localStorage（shuati-v1:<科目id>）读入的 store，
+       不写存储、不改进度/错题本逻辑；刷过显示已刷题数+正确率，没刷过弱提示。 */
+    var st = store[s.id] || {};
+    var doneN = (typeof st.done === "number" && isFinite(st.done) && st.done > 0) ? Math.floor(st.done) : 0;
+    var rightN = (typeof st.right === "number" && isFinite(st.right) && st.right > 0) ? st.right : 0;
+    var prog = doneN > 0
+      ? '<span class="prog done">已刷 ' + doneN + ' 题 · 正确率 ' +
+        Math.min(100, Math.round(rightN / doneN * 100)) + '%</span>'
+      : '<span class="prog none">还没开刷</span>';
     btn.innerHTML =
       '<span class="badge">' + (s.hub ? "点我进专区" : s.questions ? "点我开刷" : "即将上线") + '</span>' +
       '<div class="ic">' + s.icon + '</div>' +
       '<div class="nm">' + esc(s.name) + '</div>' +
       (s.examDate ? '<div class="exam">🗓 ' + esc(examDateLabel(s)) + ' ' + esc(s.examTime) +
         '<br><span class="days">⏳ ' + esc(examDaysText(s, Date.now())) + '</span></div>' : '') +
-      '<div class="meta">' + esc(meta) + '</div>' +
+      '<div class="meta">' + esc(meta) + '</div>' + prog +
       (s.hub ? '<div class="go">' + (s.hub === "wenxue" ? "进专区背模板 →" : "进专区复习 →") + '</div>'
         : s.questions ? '<div class="go">开始刷题 →</div>' : '');
     btn.onclick = function(){
